@@ -1,5 +1,34 @@
 proxies:
+- name: "\u4FC4\u7F57\u65AF\u8054\u90A6-001"
+  type: vless
+  network: grpc
+  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
+  server: 201.51.12.98
+  servername: vps3.nemnogogo.com
+  port: 443
+  tls: true
+  udp: true
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: mobile.api.Event
+  client-fingerprint: firefox
 - name: "\u5176\u4ED6-001"
+  type: vless
+  network: ws
+  uuid: 9be9e1e4-d1fc-4423-b22d-cd07a4381acb
+  server: 104.26.14.111
+  servername: cj1-e06.pages.dev
+  port: 443
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  ws-opts:
+    headers:
+      Host: cj1-e06.pages.dev
+    path: /fp=chrome
+  client-fingerprint: chrome
+- name: "\u5176\u4ED6-002"
   type: vless
   network: ws
   uuid: fceb3200-2516-47d2-8e28-d04ecde9427a
@@ -14,7 +43,7 @@ proxies:
     headers:
       Host: edge-fef90023.pages.dev
     path: /fp=chrome
-- name: "\u5176\u4ED6-002"
+- name: "\u5176\u4ED6-003"
   type: vless
   network: tcp
   uuid: ff1906a5-a446-44e4-8e72-4e2d61775fa0
@@ -28,21 +57,54 @@ proxies:
       Host: ns2.irts.lol
     path: /
   client-fingerprint: chrome
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-001 |2.3MB/s|TK-RO|GPT\u207A-RO|GM-RO"
+- name: "\u54C8\u8428\u514B\u65AF\u5766-001"
+  type: vless
+  network: tcp
+  uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+  server: 196.198.111.166
+  servername: usr-6b09ce88-api-v3.alcors.net
+  port: 8443
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+- name: "\u54C8\u8428\u514B\u65AF\u5766-002"
+  type: vless
+  network: tcp
+  uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+  server: 196.198.111.181
+  servername: usr-6b09ce88-api-v3.alcors.net
+  port: 8443
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-001 |3.3MB/s|TK-RO|GPT\u207A-RO|GM-RO"
+  type: http
+  server: 193.176.84.35
+  port: 9002
+  skip-cert-verify: true
+  tls: true
+  sni: www.bing.com
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-002 |2.3MB/s|TK-RO|GPT\u207A-RO|GM-RO"
   type: http
   server: 193.176.84.17
   port: 9002
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-002 |1.4MB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-003 |1.4MB/s"
   type: http
   server: 193.176.84.27
   port: 9002
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-003 |1.3MB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-004 |1.3MB/s"
   type: http
   server: 193.176.84.36
   port: 9002
@@ -50,16 +112,9 @@ proxies:
   tls: true
   udp: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-004 |1.2MB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-005 |1.2MB/s"
   type: http
   server: 193.176.84.32
-  port: 9002
-  skip-cert-verify: true
-  tls: true
-  sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-005 |1.1MB/s|TK-RO|GPT\u207A-RO|GM-RO"
-  type: http
-  server: 193.176.84.30
   port: 9002
   skip-cert-verify: true
   tls: true
@@ -71,9 +126,9 @@ proxies:
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-007 |1.0MB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-007 |1.1MB/s|TK-RO|GPT\u207A-RO|GM-RO"
   type: http
-  server: 193.176.84.23
+  server: 193.176.84.30
   port: 9002
   skip-cert-verify: true
   tls: true
@@ -85,96 +140,160 @@ proxies:
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-009 |1020KB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-009 |1.0MB/s"
+  type: http
+  server: 193.176.84.23
+  port: 9002
+  skip-cert-verify: true
+  tls: true
+  sni: www.bing.com
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-010 |1020KB/s"
   type: http
   server: 193.176.84.22
   port: 9002
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-010 |968KB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-011 |968KB/s"
   type: http
   server: 193.176.84.37
   port: 9002
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-011 |943KB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-012 |943KB/s"
   type: http
   server: 193.176.84.34
   port: 9002
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-012 |891KB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-013 |891KB/s"
   type: http
   server: 193.176.84.31
   port: 9002
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-013 |768KB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-014 |768KB/s"
   type: http
   server: 193.176.84.24
   port: 9002
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-014 |731KB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-015 |731KB/s"
   type: http
   server: 193.176.84.19
   port: 9002
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-015 |639KB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-016 |639KB/s"
   type: http
   server: 193.176.84.20
   port: 9002
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-016 |622KB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-017 |622KB/s"
   type: http
   server: 193.176.84.21
   port: 9002
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-017 |586KB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-018 |586KB/s"
   type: http
   server: 193.176.84.25
   port: 9002
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-018 |557KB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-019 |557KB/s"
   type: http
   server: 193.176.84.39
   port: 9002
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F57\u9A6C\u5C3C\u4E9A-019 |554KB/s"
+- name: "\u7F57\u9A6C\u5C3C\u4E9A-020 |554KB/s"
   type: http
   server: 193.176.84.38
   port: 9002
   skip-cert-verify: true
   tls: true
   sni: www.bing.com
-- name: "\u7F8E\u56FD-001 |3.3MB/s|TK-US|YT-US|GPT\u207A-US|GM-US"
+- name: "\u7F8E\u56FD-001"
+  type: vmess
+  network: http
+  uuid: 069b590d-895b-4707-bf71-7c204c3f6e77
+  server: 172.245.106.236
+  port: 52080
+  skip-cert-verify: true
+  tls: false
+  udp: true
+  alterId: 0
+  cipher: auto
+  http-opts:
+    headers:
+      Host:
+      - down-cdn.dingtalk.com
+    method: GET
+    path:
+    - /x
+- name: "\u7F8E\u56FD-002"
+  type: vmess
+  network: http
+  uuid: 94b804fa-f7f0-4105-9544-ec667c876bee
+  server: 172.245.106.236
+  port: 23567
+  skip-cert-verify: true
+  tls: false
+  udp: true
+  alterId: 0
+  cipher: auto
+  http-opts:
+    headers:
+      Host:
+      - down-cdn.dingtalk.com
+    method: GET
+    path:
+    - /x
+- name: "\u7F8E\u56FD-003"
+  type: vmess
+  network: http
+  uuid: 2ceddc69-0f1a-44b2-b7b3-fd6674c3fc59
+  server: 107.172.18.132
+  port: 52080
+  skip-cert-verify: true
+  tls: false
+  udp: true
+  alterId: 0
+  cipher: auto
+  http-opts:
+    method: GET
+    path:
+    - /3x
+- name: "\u7F8E\u56FD-004 |3.3MB/s|TK-US|YT-US|GPT\u207A-US|GM-US"
   type: http
   server: 138.199.35.215
   port: 9002
   skip-cert-verify: true
   tls: true
-- name: "\u7F8E\u56FD-002 |3.2MB/s|TK-US|YT-US|GPT\u207A-US|GM-US"
+- name: "\u7F8E\u56FD-005 |3.2MB/s|TK-US|YT-US|GPT\u207A-US|GM-US"
   type: http
   server: 38.28.193.188
   port: 443
   skip-cert-verify: true
   tls: true
-- name: "\u7F8E\u56FD-003 |1.0MB/s|TK-US|GPT\u207A-US"
+- name: "\u7F8E\u56FD-006 |1.5MB/s|TK-US|YT-US|GPT\u207A-US|GM-US"
+  type: http
+  server: 209.148.53.153
+  port: 8090
+  skip-cert-verify: true
+  tls: true
+- name: "\u7F8E\u56FD-007 |1.0MB/s|TK-US|GPT\u207A-US"
   type: http
   server: 138.199.35.198
   port: 9002
@@ -212,14 +331,14 @@ proxies:
   udp: true
   skip-cert-verify: true
 - name: "\u8BF4\u660E-\u6E05\u6D17\u7ED3\u679C: \u6E05\u7406 0 \u4E2A\u8282\u70B9\u3001\
-    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 103 \u4E2A\u5B57\u7B26"
+    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 134 \u4E2A\u5B57\u7B26"
   type: trojan
   server: 127.0.0.1
   port: 443
   password: dummy
   udp: true
   skip-cert-verify: true
-- name: "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-01 04:52 (CST)"
+- name: "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-01 22:41 (CST)"
   type: trojan
   server: 127.0.0.1
   port: 443
@@ -246,7 +365,7 @@ proxy-groups:
   proxies:
   - "\u8BF4\u660E-\u6765\u6E90: anaer.github.io/Sub"
   - "\u8BF4\u660E-\u6E05\u6D17\u7ED3\u679C: \u6E05\u7406 0 \u4E2A\u8282\u70B9\u3001\
-    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 103 \u4E2A\u5B57\u7B26"
-  - "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-01 04:52 (CST)"
+    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 134 \u4E2A\u5B57\u7B26"
+  - "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-01 22:41 (CST)"
   - "\u8BF4\u660E-\u4F5C\u8005: wzmwayne"
   - "\u8BF4\u660E-\u4ED3\u5E93: https://github.com/wzmwayne/proxy-node"
