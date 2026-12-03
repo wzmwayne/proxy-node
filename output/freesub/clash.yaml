@@ -2,47 +2,6 @@ allow-lan: false
 mixed-port: 7890
 mode: rule
 proxies:
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  name: "U\u26AA\U0001F3F3\uFE0Fukn[\u2708\uFE0F]_dokng.com_5deb6c23"
-  network: tcp
-  port: 443
-  reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-  server: edge.bookmai.com
-  servername: mother-earth.fyi
-  tls: true
-  type: vless
-  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
-  x-toolall-mihomo: true
-- name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_0c9de1a9"
-  port: 9002
-  server: 193.176.84.26
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-- name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_8ef0180a"
-  password: ''
-  port: 9002
-  server: 193.176.84.27
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: ''
-  x-toolall-mihomo: true
-- name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_cf95381b"
-  password: "null"
-  port: 9002
-  server: 193.176.84.27
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: "null"
 - name: "D\U0001F534\U0001F1EE\U0001F1EAhos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5\
     ]_dokng.com_37e4a848"
   port: 443
@@ -53,98 +12,76 @@ proxies:
   udp: true
   x-toolall-mihomo: true
 - name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_690c5e10"
+    ]_dokng.com_5e718bf2"
+  password: "null"
   port: 9002
-  server: 193.176.84.19
+  server: 193.176.84.26
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: "null"
+- name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
+    ]_dokng.com_834e9703"
+  port: 9002
+  server: 193.176.84.37
   skip-cert-verify: true
   sni: www.bing.com
   tls: true
   type: http
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_02abccf5"
-  network: ws
-  packet-encoding: xudp
-  port: 443
-  server: adheres-scruple.quick-cdn.net
-  servername: adheres-scruple.quick-cdn.net
+- name: "U\u26AA\U0001F3F3\uFE0Fukn_dokng.com_4cc7e454"
+  password: ''
+  port: 9443
+  server: 38.95.111.226
+  skip-cert-verify: true
   tls: true
-  type: vless
+  type: http
   udp: true
-  uuid: 48f09fbe-7a6e-43d2-99a3-304c943f3bb4
-  ws-opts:
-    headers:
-      Host: adheres-scruple.quick-cdn.net
-    path: /ws
+  username: ''
   x-toolall-mihomo: true
-- name: "D\U0001F534\U0001F1F3\U0001F1F1hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_47dbdd00"
+- name: "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5\
+    ]_dokng.com_4e5e3974"
   password: "null"
   port: 9002
-  server: 84.17.47.147
+  server: 138.199.35.198
   skip-cert-verify: true
-  sni: 84.17.47.147
+  sni: 138.199.35.198
   tls: true
   type: http
   username: "null"
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_1d602519"
-  network: ws
-  packet-encoding: xudp
-  port: 443
-  server: piracy-android.video-streams.org
-  servername: piracy-android.video-streams.org
+- name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
+    ]_dokng.com_cf95381b"
+  password: "null"
+  port: 9002
+  server: 193.176.84.27
+  skip-cert-verify: true
   tls: true
-  type: vless
+  type: http
+  username: "null"
+- name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
+    ]_dokng.com_c52f2f9b"
+  password: "null"
+  port: 9002
+  server: 193.176.84.31
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: "null"
+- name: "D\U0001F534\U0001F1F3\U0001F1F1hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
+    ]_dokng.com_86fd6822"
+  port: 9002
+  server: 84.17.47.125
+  skip-cert-verify: true
+  tls: true
+  type: http
   udp: true
-  uuid: 48f09fbe-7a6e-43d2-99a3-304c943f3bb4
-  ws-opts:
-    headers:
-      Host: piracy-android.video-streams.org
-    path: /ws
   x-toolall-mihomo: true
 - name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_beaebbc0"
-  password: "null"
+    ]_dokng.com_12ca5365"
   port: 9002
-  server: 193.176.84.19
+  server: 193.176.84.34
   skip-cert-verify: true
   tls: true
   type: http
-  username: "null"
-- client-fingerprint: firefox
-  name: "D\U0001F534\U0001F1EF\U0001F1F5hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F4FA\
-    ]_dokng.com_6a281404"
-  network: ws
-  port: 443
-  server: cos-cdn-u.alicdn.win
-  servername: mms-statlc-z7kq-y.hemaapi.men
-  tls: true
-  type: vless
-  udp: true
-  uuid: e3bc601b-364e-4304-8fea-46f04a9ccad4
-  ws-opts:
-    headers:
-      Host: mms-static-main-y.hemaapi.men
-      User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
-        like Gecko) Chrome/120.0.0.0 Safari/537.36
-    path: /newlogin/login.do
-  x-toolall-mihomo: true
-- name: "D\U0001F534\U0001F1F3\U0001F1F1hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_461db3e8"
-  password: None
-  port: 9002
-  server: 84.17.47.149
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
 - name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
     ]_dokng.com_9b101db6"
   password: "null"
@@ -156,14 +93,12 @@ proxies:
   type: http
   username: "null"
 - name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_5e718bf2"
-  password: "null"
+    ]_dokng.com_e42a580a"
   port: 9002
-  server: 193.176.84.26
+  server: 193.176.84.39
   skip-cert-verify: true
   tls: true
   type: http
-  username: "null"
 - cipher: aes-256-gcm
   name: "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
     ]_dokng.com_ae9a4420"
@@ -173,58 +108,26 @@ proxies:
   type: ss
   udp: true
   x-toolall-mihomo: true
+- name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
+    ]_dokng.com_49894881"
+  port: 9002
+  server: 193.176.84.25
+  skip-cert-verify: true
+  tls: true
+  type: http
+- cipher: aes-256-gcm
+  name: "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
+    ]_dokng.com_48d202d9"
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.63
+  type: ss
 - cipher: aes-256-gcm
   name: "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
     ]_dokng.com_8817c7e2"
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.72
-  skip-cert-verify: false
-  tls: false
-  type: ss
-  udp: true
-  x-toolall-mihomo: true
-- name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_12ca5365"
-  port: 9002
-  server: 193.176.84.34
-  skip-cert-verify: true
-  tls: true
-  type: http
-- name: "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5\
-    ]_dokng.com_c6a884b6"
-  password: "null"
-  port: 9002
-  server: 138.199.35.219
-  skip-cert-verify: true
-  sni: 138.199.35.219
-  tls: true
-  type: http
-  username: "null"
-- cipher: aes-256-gcm
-  name: "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_3bb0f43a"
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.63
-  type: ss
-  udp: true
-  x-toolall-mihomo: true
-- cipher: aes-256-gcm
-  name: "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_e690e14e"
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.72
-  type: ss
-  udp: true
-  x-toolall-mihomo: true
-- cipher: aes-256-gcm
-  name: "C\U0001F7E0\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F4FA\
-    ]_dokng.com_ed9e5a0d"
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.27
   skip-cert-verify: false
   tls: false
   type: ss
@@ -237,205 +140,163 @@ proxies:
   port: 19999
   server: 202.50.253.72
   type: ss
-- name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_c8b57947"
-  port: 9002
-  server: 193.176.84.36
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-- name: "A\U0001F7E2\U0001F1F2\U0001F1FDres_dokng.com_1aa34d5e"
-  password: 2j7CCZQb
-  port: 62000
-  server: 94.194.164.203
-  type: socks5
-  username: rVkkraqT
-- cipher: aes-256-gcm
-  name: "C\U0001F7E0\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_e4fa7507"
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.45
-  type: ss
-  udp: true
-  x-toolall-mihomo: true
 - name: "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5\
-    ]_dokng.com_cf54b49d"
-  password: "null"
-  port: 9002
-  server: 138.199.35.206
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: "null"
-- cipher: aes-256-gcm
-  name: "C\U0001F7E0\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_641a38ed"
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.27
-  type: ss
-- cipher: aes-256-gcm
-  name: "C\U0001F7E0\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_30207bf9"
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.36
-  type: ss
-  udp: true
-  x-toolall-mihomo: true
-- name: "A\U0001F7E2\U0001F1F9\U0001F1EDres_dokng.com_72bd5c3a"
-  password: mpbK00Pl
-  port: 42000
-  server: 192.204.15.192
-  type: socks5
-  username: X3s3JteD
-- name: "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5\
-    ]_dokng.com_df2b9dfe"
+    ]_dokng.com_7b64c972"
   password: ''
   port: 9002
-  server: 138.199.35.201
+  server: 138.199.35.212
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
   username: ''
   x-toolall-mihomo: true
+- cipher: aes-256-gcm
+  name: "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
+    ]_dokng.com_544fdd46"
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.54
+  type: ss
+  udp: true
+  x-toolall-mihomo: true
+- cipher: aes-256-gcm
+  name: "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
+    ]_dokng.com_885d389b"
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.18
+  type: ss
+  udp: true
+  x-toolall-mihomo: true
 - name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_c562dcb3"
+    ]_dokng.com_beaebbc0"
+  password: "null"
   port: 9002
-  server: 193.176.84.27
+  server: 193.176.84.19
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: "null"
+- cipher: aes-256-gcm
+  name: "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
+    ]_dokng.com_92c172b4"
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.45
+  type: ss
+- name: "D\U0001F534\U0001F1F9\U0001F1EDhos_dokng.com_021435aa"
+  password: YlRoWvE0dL_cUqS94wPeKnA4
+  port: 62000
+  server: 87.84.49.245
+  type: socks5
+  username: ks878449260d
+- name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
+    ]_dokng.com_b09c9850"
+  port: 9002
+  server: 193.176.84.31
   skip-cert-verify: true
   sni: www.bing.com
   tls: true
   type: http
-- name: "A\U0001F7E2\U0001F1F9\U0001F1EDres_dokng.com_da6cca38"
-  password: 1pB7HV6u
-  port: 42000
-  server: 151.246.109.86
-  type: socks5
-  username: AJ3d9gJw
-- name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F4FA\
-    ]_dokng.com_e42a580a"
-  port: 9002
-  server: 193.176.84.39
-  skip-cert-verify: true
-  tls: true
-  type: http
-- alterId: 0
-  cipher: auto
-  name: "U\u26AA\U0001F3F3\uFE0Fukn_dokng.com_49e1aa4a"
-  network: ws
-  port: 443
-  server: 104.18.42.163
-  servername: guanwang.awsno.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  ws-opts:
-    headers:
-      Host: guanwang.awsno.com
-    path: /hls/cctv5phd.m3u8
-  x-toolall-mihomo: true
-- alterId: 0
-  cipher: auto
-  name: "U\u26AA\U0001F3F3\uFE0Fukn_dokng.com_334192ec"
-  network: ws
-  port: 443
-  server: 172.64.145.93
-  servername: guanwang.awsno.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  ws-opts:
-    headers:
-      Host: guanwang.awsno.com
-    path: /hls/cctv5phd.m3u8
-  x-toolall-mihomo: true
 - cipher: aes-256-gcm
   name: "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_a7740ab5"
+    ]_dokng.com_04808d3a"
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 202.50.253.81
+  server: 202.50.253.18
   type: ss
-  udp: true
-  x-toolall-mihomo: true
-- name: "D\U0001F534\U0001F1EF\U0001F1F5hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
-    ]_dokng.com_9d3ee5ab"
-  port: 443
-  server: fan.571589.xyz
-  tls: true
-  type: http
-- name: "D\U0001F534\U0001F1F3\U0001F1F1hos_dokng.com_3ece0f2b"
-  port: 1080
-  server: 5.255.113.177
-  type: socks5
-- name: "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916]_dokng.com_1c28314a"
-  password: JdFlrZhqHP
-  port: 1080
-  server: 69.16.157.244
-  type: socks5
-  username: ufCobhydz4Wd
-- client-fingerprint: chrome
-  name: "A\U0001F7E2\U0001F1EE\U0001F1F3res[\U0001F916\U0001F4AC\U0001F52E\U0001F3AE\
-    ]_dokng.com_60704389"
-  network: ws
-  packet-encoding: xudp
-  port: 443
-  server: xray-dmr3b3hy-calm-maple-7.cloady.io
-  servername: xray-dmr3b3hy-calm-maple-7.cloady.io
-  tls: true
-  type: vless
-  uuid: 06a5afa1-2bbc-a5d1-1770-becd1089c636
-  ws-opts:
-    headers:
-      Host: xray-dmr3b3hy-calm-maple-7.cloady.io
-    path: /0175469f14317d82
-  x-toolall-mihomo: true
-- name: "A\U0001F7E2\U0001F1F9\U0001F1EDres_dokng.com_5d41bcce"
-  password: mpbK00Pl
-  port: 42000
-  server: 192.204.15.135
-  type: socks5
-  username: X3s3JteD
-- name: "C\U0001F7E0\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F3AE\u2708\uFE0F\
-    ]_dokng.com_e26c34b2"
-  password: https://xship.2fa.cat
-  port: 443
-  server: starlink-ft.251313.xyz
-  skip-cert-verify: true
-  sni: www.cloudflare.com
-  type: hysteria2
-  x-toolall-mihomo: true
-- cipher: 2022-blake3-aes-128-gcm
-  name: "U\u26AA\U0001F1FA\U0001F1F8ukn[\U0001F916\U0001F4AC\U0001F52E\U0001F3B5]_dokng.com_d9e3a5d9"
-  password: YTE1ZWU4ZTEyZjc3YmEzZA==:NjRjZGI3OTgtZWUyMS00OA==
-  plugin: gost-plugin
-  plugin-opts:
-    host: one.local
-    mode: websocket
-    mux: true
-    path: /ws
-    tls: false
-  port: 80
-  server: 104.128.72.119
-  type: ss
-  udp: true
-  udp-over-tcp: true
-  udp-over-tcp-version: 2
-  x-toolall-mihomo: true
-- name: "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F419]_dokng.com_4e17894f"
+- name: "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F39E\uFE0F\U0001F419]_dokng.com_4e17894f"
   password: gs4BXwT6SW
   port: 10988
   server: 154.26.192.123
   type: http
   username: fQ67Dpe5dU
+- name: "D\U0001F534\U0001F1E7\U0001F1F7hos_dokng.com_936e7dd6"
+  password: 0mvrt5jb
+  port: 62000
+  server: 191.7.129.133
+  type: socks5
+  username: uwrgfkwg
+- name: "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5\
+    ]_dokng.com_c6a884b6"
+  password: "null"
+  port: 9002
+  server: 138.199.35.219
+  skip-cert-verify: true
+  sni: 138.199.35.219
+  tls: true
+  type: http
+  username: "null"
+- cipher: aes-256-gcm
+  name: "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
+    ]_dokng.com_8ed40d75"
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.90
+  type: ss
+- name: "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F4FA\
+    ]_dokng.com_caa83497"
+  password: "null"
+  port: 9002
+  server: 193.176.84.23
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: "null"
+- name: "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9\
+    ]_dokng.com_1188f394"
+  port: 443
+  server: fan.226278.xyz
+  tls: true
+  type: http
+- client-fingerprint: firefox
+  name: "D\U0001F534\U0001F1F3\U0001F1F1hos[\U0001F916\U0001F4AC\U0001F52E\U0001F3AE\
+    ]_dokng.com_e0876948"
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: "361d0dd59c70516f"
+  server: 196.196.148.85
+  servername: 5d0319t.nl7.h1clayd.click
+  tls: true
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  x-toolall-mihomo: true
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: "U\u26AA\U0001F3F3\uFE0Fukn[\u2708\uFE0F]_dokng.com_2ffaa05b"
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+  server: edge.bookmai.com
+  servername: mother-earth.fyi
+  tls: true
+  type: vless
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  x-toolall-mihomo: true
+- name: "D\U0001F534\U0001F1F9\U0001F1EDhos_dokng.com_5acf8d13"
+  password: KT5hiU8o
+  port: 42000
+  server: 104.234.70.82
+  type: socks5
+  username: rnt2L4XO
+- name: "D\U0001F534\U0001F1F9\U0001F1EDhos_dokng.com_18746d5d"
+  password: zdnivBaI
+  port: 62000
+  server: 109.66.136.42
+  type: socks5
+  username: r3ZzP8WW
+- name: "U\u26AA\U0001F1F3\U0001F1F1ukn[\U0001F916\U0001F52E\U0001F9E9\U0001F3AE]_dokng.com_1b492461"
+  password: freeuser1
+  port: 9251
+  server: nl205.freeconnect.link
+  sni: nl205.freeconnect.link
+  tls: true
+  type: http
+  username: freeuser1
 - name: "\u8BF4\u660E-\u6765\u6E90: Ruk1ng001/freeSub"
   type: trojan
   server: 127.0.0.1
@@ -444,14 +305,14 @@ proxies:
   udp: true
   skip-cert-verify: true
 - name: "\u8BF4\u660E-\u6E05\u6D17\u7ED3\u679C: \u6E05\u7406 0 \u4E2A\u8282\u70B9\u3001\
-    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 1164 \u4E2A\u5B57\u7B26"
+    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 1013 \u4E2A\u5B57\u7B26"
   type: trojan
   server: 127.0.0.1
   port: 443
   password: dummy
   udp: true
   skip-cert-verify: true
-- name: "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-02 21:37 (CST)"
+- name: "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-04 01:54 (CST)"
   type: trojan
   server: 127.0.0.1
   port: 443
@@ -478,8 +339,8 @@ proxy-groups:
   proxies:
   - "\u8BF4\u660E-\u6765\u6E90: Ruk1ng001/freeSub"
   - "\u8BF4\u660E-\u6E05\u6D17\u7ED3\u679C: \u6E05\u7406 0 \u4E2A\u8282\u70B9\u3001\
-    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 1164 \u4E2A\u5B57\u7B26"
-  - "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-02 21:37 (CST)"
+    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 1013 \u4E2A\u5B57\u7B26"
+  - "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-04 01:54 (CST)"
   - "\u8BF4\u660E-\u4F5C\u8005: wzmwayne"
   - "\u8BF4\u660E-\u4ED3\u5E93: https://github.com/wzmwayne/proxy-node"
 - name: "\u267B\uFE0F"
@@ -489,55 +350,39 @@ proxy-groups:
   tolerance: 50
   lazy: true
   proxies:
-  - "U\u26AA\U0001F3F3\uFE0Fukn[\u2708\uFE0F]_dokng.com_5deb6c23"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_0c9de1a9"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_8ef0180a"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_cf95381b"
   - "D\U0001F534\U0001F1EE\U0001F1EAhos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_37e4a848"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_690c5e10"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_02abccf5"
-  - "D\U0001F534\U0001F1F3\U0001F1F1hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_47dbdd00"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_1d602519"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_beaebbc0"
-  - "D\U0001F534\U0001F1EF\U0001F1F5hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F4FA]_dokng.com_6a281404"
-  - "D\U0001F534\U0001F1F3\U0001F1F1hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_461db3e8"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_9b101db6"
   - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_5e718bf2"
-  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_ae9a4420"
-  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_8817c7e2"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_834e9703"
+  - "U\u26AA\U0001F3F3\uFE0Fukn_dokng.com_4cc7e454"
+  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_4e5e3974"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_cf95381b"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_c52f2f9b"
+  - "D\U0001F534\U0001F1F3\U0001F1F1hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_86fd6822"
   - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_12ca5365"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_c6a884b6"
-  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_3bb0f43a"
-  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_e690e14e"
-  - "C\U0001F7E0\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F4FA]_dokng.com_ed9e5a0d"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_9b101db6"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_e42a580a"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_ae9a4420"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_49894881"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_48d202d9"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_8817c7e2"
   - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_d027a441"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_c8b57947"
-  - "A\U0001F7E2\U0001F1F2\U0001F1FDres_dokng.com_1aa34d5e"
-  - "C\U0001F7E0\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_e4fa7507"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_cf54b49d"
-  - "C\U0001F7E0\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_641a38ed"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_df2b9dfe"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_c562dcb3"
-  - "A\U0001F7E2\U0001F1F9\U0001F1EDres_dokng.com_da6cca38"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F4FA]_dokng.com_e42a580a"
-  - "U\u26AA\U0001F3F3\uFE0Fukn_dokng.com_334192ec"
-  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_a7740ab5"
-  - "D\U0001F534\U0001F1EF\U0001F1F5hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_9d3ee5ab"
-  - "A\U0001F7E2\U0001F1EE\U0001F1F3res[\U0001F916\U0001F4AC\U0001F52E\U0001F3AE]_dokng.com_60704389"
-  - "A\U0001F7E2\U0001F1F9\U0001F1EDres_dokng.com_5d41bcce"
-  - "C\U0001F7E0\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F3AE\u2708\uFE0F\
-    ]_dokng.com_e26c34b2"
-  - "U\u26AA\U0001F1FA\U0001F1F8ukn[\U0001F916\U0001F4AC\U0001F52E\U0001F3B5]_dokng.com_d9e3a5d9"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F419]_dokng.com_4e17894f"
-- name: "\U0001F1EF\U0001F1F5"
-  type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 80
-  lazy: true
-  proxies:
-  - "D\U0001F534\U0001F1EF\U0001F1F5hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F4FA]_dokng.com_6a281404"
-  - "\u267B\uFE0F"
+  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_7b64c972"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_544fdd46"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_885d389b"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_beaebbc0"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_92c172b4"
+  - "D\U0001F534\U0001F1F9\U0001F1EDhos_dokng.com_021435aa"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_b09c9850"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_04808d3a"
+  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F39E\uFE0F\U0001F419]_dokng.com_4e17894f"
+  - "D\U0001F534\U0001F1E7\U0001F1F7hos_dokng.com_936e7dd6"
+  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_c6a884b6"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_8ed40d75"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F4FA]_dokng.com_caa83497"
+  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_1188f394"
+  - "U\u26AA\U0001F3F3\uFE0Fukn[\u2708\uFE0F]_dokng.com_2ffaa05b"
+  - "D\U0001F534\U0001F1F9\U0001F1EDhos_dokng.com_18746d5d"
+  - "U\u26AA\U0001F1F3\U0001F1F1ukn[\U0001F916\U0001F52E\U0001F9E9\U0001F3AE]_dokng.com_1b492461"
 - name: "\U0001F1FA\U0001F1F8"
   type: fallback
   url: https://www.gstatic.com/generate_204
@@ -545,7 +390,7 @@ proxy-groups:
   tolerance: 150
   lazy: true
   proxies:
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_02abccf5"
+  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_4e5e3974"
   - "\u267B\uFE0F"
 - name: "\U0001F3AC"
   type: fallback
@@ -554,7 +399,6 @@ proxy-groups:
   tolerance: 150
   lazy: true
   proxies:
-  - "\U0001F1EF\U0001F1F5"
   - "\u267B\uFE0F"
 - name: "\U0001F4FA"
   type: fallback
@@ -563,7 +407,7 @@ proxy-groups:
   tolerance: 100
   lazy: true
   proxies:
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_8ef0180a"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_834e9703"
   - "\u267B\uFE0F"
 - name: "\U0001F3AD"
   type: fallback
@@ -580,26 +424,26 @@ proxy-groups:
   tolerance: 80
   lazy: true
   proxies:
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_0c9de1a9"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_8ef0180a"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_cf95381b"
   - "D\U0001F534\U0001F1EE\U0001F1EAhos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_37e4a848"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_690c5e10"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_02abccf5"
-  - "D\U0001F534\U0001F1F3\U0001F1F1hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_47dbdd00"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_1d602519"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_beaebbc0"
-  - "D\U0001F534\U0001F1F3\U0001F1F1hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_461db3e8"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_9b101db6"
   - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_5e718bf2"
-  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_ae9a4420"
-  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_8817c7e2"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_834e9703"
+  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_4e5e3974"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_cf95381b"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_c52f2f9b"
+  - "D\U0001F534\U0001F1F3\U0001F1F1hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_86fd6822"
   - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_12ca5365"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_c6a884b6"
-  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_e690e14e"
-  - "C\U0001F7E0\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F4FA]_dokng.com_ed9e5a0d"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_9b101db6"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_e42a580a"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_ae9a4420"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_49894881"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_48d202d9"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_8817c7e2"
   - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_d027a441"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_c8b57947"
+  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_7b64c972"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_544fdd46"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_885d389b"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_beaebbc0"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_92c172b4"
   - "\u267B\uFE0F"
 - name: "\U0001F3AA"
   type: fallback
@@ -609,7 +453,6 @@ proxy-groups:
   lazy: true
   proxies:
   - "\U0001F1FA\U0001F1F8"
-  - "\U0001F1EF\U0001F1F5"
   - "\u267B\uFE0F"
 - name: "\U0001F4F9"
   type: select
@@ -627,9 +470,8 @@ proxy-groups:
   tolerance: 100
   lazy: true
   proxies:
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_0c9de1a9"
+  - "D\U0001F534\U0001F1EE\U0001F1EAhos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_37e4a848"
   - "\U0001F1FA\U0001F1F8"
-  - "\U0001F1EF\U0001F1F5"
   - "\u267B\uFE0F"
 - name: "\u2728"
   type: fallback
@@ -639,7 +481,6 @@ proxy-groups:
   lazy: true
   proxies:
   - "\U0001F1FA\U0001F1F8"
-  - "\U0001F1EF\U0001F1F5"
   - "\u267B\uFE0F"
 - name: "\U0001F500"
   type: fallback
@@ -649,7 +490,6 @@ proxy-groups:
   lazy: true
   proxies:
   - "\U0001F1FA\U0001F1F8"
-  - "\U0001F1EF\U0001F1F5"
   - "\u267B\uFE0F"
 - name: "\U0001F427"
   type: fallback
@@ -666,7 +506,7 @@ proxy-groups:
   tolerance: 50
   lazy: true
   proxies:
-  - "U\u26AA\U0001F3F3\uFE0Fukn[\u2708\uFE0F]_dokng.com_5deb6c23"
+  - "D\U0001F534\U0001F1EE\U0001F1EAhos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_37e4a848"
   - "\u267B\uFE0F"
 - name: "\U0001F4E5"
   type: load-balance
@@ -675,7 +515,7 @@ proxy-groups:
   lazy: true
   strategy: consistent-hashing
   proxies:
-  - "U\u26AA\U0001F3F3\uFE0Fukn[\u2708\uFE0F]_dokng.com_5deb6c23"
+  - "D\U0001F534\U0001F1EE\U0001F1EAhos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_37e4a848"
   - "\u267B\uFE0F"
 - name: "\U0001F3AF"
   type: select
@@ -688,51 +528,44 @@ proxy-groups:
   tolerance: 100
   lazy: true
   proxies:
-  - "U\u26AA\U0001F3F3\uFE0Fukn[\u2708\uFE0F]_dokng.com_5deb6c23"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_0c9de1a9"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_8ef0180a"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_cf95381b"
   - "D\U0001F534\U0001F1EE\U0001F1EAhos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_37e4a848"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_690c5e10"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_02abccf5"
-  - "D\U0001F534\U0001F1F3\U0001F1F1hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_47dbdd00"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_1d602519"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_beaebbc0"
-  - "D\U0001F534\U0001F1EF\U0001F1F5hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F4FA]_dokng.com_6a281404"
-  - "D\U0001F534\U0001F1F3\U0001F1F1hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_461db3e8"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_9b101db6"
   - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_5e718bf2"
-  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_ae9a4420"
-  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_8817c7e2"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_834e9703"
+  - "U\u26AA\U0001F3F3\uFE0Fukn_dokng.com_4cc7e454"
+  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_4e5e3974"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_cf95381b"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_c52f2f9b"
+  - "D\U0001F534\U0001F1F3\U0001F1F1hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_86fd6822"
   - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_12ca5365"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_c6a884b6"
-  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_3bb0f43a"
-  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_e690e14e"
-  - "C\U0001F7E0\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F4FA]_dokng.com_ed9e5a0d"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_9b101db6"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_e42a580a"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_ae9a4420"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_49894881"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_48d202d9"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_8817c7e2"
   - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_d027a441"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_c8b57947"
-  - "A\U0001F7E2\U0001F1F2\U0001F1FDres_dokng.com_1aa34d5e"
-  - "C\U0001F7E0\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_e4fa7507"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_cf54b49d"
-  - "C\U0001F7E0\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_641a38ed"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_df2b9dfe"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_c562dcb3"
-  - "A\U0001F7E2\U0001F1F9\U0001F1EDres_dokng.com_da6cca38"
-  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F4FA]_dokng.com_e42a580a"
-  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_a7740ab5"
-  - "D\U0001F534\U0001F1EF\U0001F1F5hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_9d3ee5ab"
-  - "A\U0001F7E2\U0001F1EE\U0001F1F3res[\U0001F916\U0001F4AC\U0001F52E\U0001F3AE]_dokng.com_60704389"
-  - "A\U0001F7E2\U0001F1F9\U0001F1EDres_dokng.com_5d41bcce"
-  - "C\U0001F7E0\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F3AE\u2708\uFE0F\
-    ]_dokng.com_e26c34b2"
-  - "U\u26AA\U0001F1FA\U0001F1F8ukn[\U0001F916\U0001F4AC\U0001F52E\U0001F3B5]_dokng.com_d9e3a5d9"
-  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F419]_dokng.com_4e17894f"
+  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_7b64c972"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_544fdd46"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_885d389b"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_beaebbc0"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_92c172b4"
+  - "D\U0001F534\U0001F1F9\U0001F1EDhos_dokng.com_021435aa"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_b09c9850"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_04808d3a"
+  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F39E\uFE0F\U0001F419]_dokng.com_4e17894f"
+  - "D\U0001F534\U0001F1E7\U0001F1F7hos_dokng.com_936e7dd6"
+  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F9E9\U0001F3B5]_dokng.com_c6a884b6"
+  - "D\U0001F534\U0001F1EE\U0001F1F9hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_8ed40d75"
+  - "D\U0001F534\U0001F1F7\U0001F1F4hos[\U0001F916\U0001F4AC\U0001F52E\U0001F4FA]_dokng.com_caa83497"
+  - "D\U0001F534\U0001F1FA\U0001F1F8hos[\U0001F916\U0001F4AC\U0001F52E\U0001F9E9]_dokng.com_1188f394"
+  - "U\u26AA\U0001F3F3\uFE0Fukn[\u2708\uFE0F]_dokng.com_2ffaa05b"
+  - "D\U0001F534\U0001F1F9\U0001F1EDhos_dokng.com_18746d5d"
+  - "U\u26AA\U0001F1F3\U0001F1F1ukn[\U0001F916\U0001F52E\U0001F9E9\U0001F3AE]_dokng.com_1b492461"
   - "\u267B\uFE0F"
 - name: "\U0001F30D"
   type: select
   proxies:
   - "\u267B\uFE0F"
-  - "\U0001F1EF\U0001F1F5"
   - "\U0001F1FA\U0001F1F8"
   - DIRECT
 - name: "\U0001F680"
@@ -745,7 +578,6 @@ proxy-groups:
   - "\U0001F500"
   - "\U0001F427"
   - "\U0001F9D1\u200D\U0001F4BB"
-  - "\U0001F1EF\U0001F1F5"
   - "\U0001F1FA\U0001F1F8"
   - DIRECT
 - name: "\U0001F6E1\uFE0F"

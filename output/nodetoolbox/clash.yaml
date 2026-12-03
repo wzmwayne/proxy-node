@@ -3,199 +3,53 @@ allow-lan: false
 mode: rule
 log-level: info
 proxies:
-- type: vmess
-  server: 47.244.120.197
-  port: 44867
-  uuid: 845e6b08-2919-4290-ade0-5dc7dcea59ca
-  alterId: 0
-  cipher: auto
+- type: vless
+  server: 8.217.1.203
+  port: 8443
   udp: true
-  network: ws
-  ws-opts:
-    path: /arki
-    headers:
-      Host: 47.244.120.197
+  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
+    short-id: "0bf55f64"
+  flow: xtls-rprx-vision
   name: "8\u5143\u8001\u724C\u4E13\u7EBF\u673A\u573A\uFF1Acczzuu.top"
 - type: vless
-  server: 194.87.242.41
+  server: 8.210.92.38
   port: 443
   udp: true
-  uuid: 89f55644-6d2c-4e65-8cab-ff72f2d78746
+  uuid: 4fc9dc3d-0d57-49e7-9bc0-e323165241bf
   tls: true
-  servername: stream.selectus.ru
+  servername: www.ebay.com
   client-fingerprint: firefox
   reality-opts:
-    public-key: ub1PHBkdqrCahRc4rgavIBm9EvIDWrZi0ff_OvEv8FU
-    short-id: "b0f839d2a5c7e146"
+    public-key: vhu6gifBQ8-hRzW1gqKFkEXDlQbf6Ex8kKj1FcxhmzA
+    short-id: "d78318845237d9a9"
   flow: xtls-rprx-vision
-  name: "\u6CD5\u56FD_353D54"
-- type: vless
-  server: 104.27.88.172
-  port: 80
-  udp: true
-  uuid: 50414e45-4c5f-5a45-5553-52108a2d5224
-  network: ws
-  ws-opts:
-    path: /api/ws
-    headers:
-      Host: web-app-nr6wpa.app-tp57xz.workers.dev
-  name: "\u5FB7\u56FD_C753BF"
-- type: vless
-  server: 103.76.130.155
-  port: 443
-  udp: true
-  uuid: 09cf3270-bf1a-42fd-b70b-4b41a6ca25a3
-  tls: true
-  servername: ge1.jetservaki.fit
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: qYmjDdoe-W9e55-Rs6u_G4HCHMk31G_qj0t1Q4_BcUg
-    short-id: "884b938083b628d2"
-  network: grpc
-  grpc-opts:
-    grpc-service-name: grpc
-  name: "\u5FB7\u56FD_DEF42B"
-- type: vless
-  server: 31.76.45.163
-  port: 443
-  udp: true
-  uuid: fbc6b9d3-92fe-4937-9e73-5a9a75263a9c
-  tls: true
-  servername: dl-cdn.alpinelinux.org
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: wfp4jyEksrozyS739zqIsNXySoqeEVtaQlVmeNeLp28
-    short-id: ''
-  name: "\u5FB7\u56FD_2E8FDB"
+  name: "\u9999\u6E2F_EECC15"
 - type: ss
-  server: 47.254.143.169
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  udp: true
-  name: "\u5FB7\u56FD_A0FDEA"
-- type: vless
-  server: 82.202.179.113
-  port: 443
-  udp: true
-  uuid: 081fa8c0-724c-4b0a-aa76-6380ec91b387
-  tls: true
-  servername: h5.smart-life.agency
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: w_hrubefrDzoh5rEB3jFTx4j-t7o1HMyyo1bAE1a8D0
-    short-id: "316d0a3751f3122d"
-  network: grpc
-  grpc-opts:
-    grpc-service-name: google.storage.v2.Storage
-  name: "\u6CD5\u56FD_3ABB99"
-- type: vless
-  server: 21fe89t.de35.h1clayd.shop
-  port: 443
-  udp: true
-  uuid: c36ff30a-6f32-46e0-bb2f-fc2f64b0e21f
-  tls: true
-  servername: 21fe89t.de35.h1clayd.shop
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: h2M18On2dp9syLnPQJ0-sMvN1RBQNdGh5I8hQEWR4Do
-    short-id: "e8ad90b7cad2ed75"
-  name: "\u5FB7\u56FD_5EBBB9"
-- type: vless
-  server: 185.134.203.106
-  port: 443
-  udp: true
-  uuid: cfa7fab8-9aef-4291-b4a2-9b0fd464457a
-  tls: true
-  servername: 1.3.3.7
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: fNfokzklCF4l_c8k8PciOCjm5ecNoF_sNLjEtaO-xzI
-    short-id: "db04ce8bdb8900f1"
-  flow: xtls-rprx-vision
-  name: "\u8377\u5170_016A63"
-- type: ss
-  server: 202.50.253.36
+  server: 202.50.253.27
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  name: "\u610F\u5927\u5229_85AA04"
+  name: "\u610F\u5927\u5229_7D3BBD"
 - type: ss
   server: 202.50.253.54
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  name: "\u610F\u5927\u5229_0A85A6"
-- type: ss
-  server: 202.50.253.72
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: "\u610F\u5927\u5229_1073ED"
-- type: vless
-  server: 83.141.73.90
-  port: 443
-  udp: true
-  uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
-  tls: true
-  servername: e293c7t.us6.h1clayd.click
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: cEapNjAtrnPz_dCSziCJVvXJf2Mq_FtY5UabpQFmI0w
-    short-id: "449f801b009f33f4"
-  flow: xtls-rprx-vision
-  name: "\u7F8E\u56FD_7A0CA3"
-- type: vless
-  server: 196.196.148.90
-  port: 443
-  udp: true
-  uuid: 4201786b-d99b-4147-a5f0-20d47acddb81
-  tls: true
-  servername: 7aa271t.es9.h1clayd.click
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ZSmetD4e9QG5CiXhniHg5HJB68L4kwbgAkJmMHtVwEE
-    short-id: "42426c882c5fcd41"
-  flow: xtls-rprx-vision
-  name: "\u897F\u73ED\u7259_417780"
-- type: vless
-  server: 47.251.163.147
-  port: 443
-  udp: true
-  uuid: 0aa4c943-cb18-4c8c-80be-34424b93ee29
-  tls: true
-  servername: www.microsoft.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: MMrWC_Whh5pSNr4KM9D7X8FqLHsvdIt7qBk44mP2OVA
-    short-id: "d981ca1f40d41290"
-  flow: xtls-rprx-vision
-  name: "\u7F8E\u56FD_FC30E1"
-- type: vless
-  server: 171.22.183.156
-  port: 443
-  udp: true
-  uuid: 09cf3270-bf1a-42fd-b70b-4b41a6ca25a3
-  tls: true
-  servername: nl1.jetservaki.fit
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: qYmjDdoe-W9e55-Rs6u_G4HCHMk31G_qj0t1Q4_BcUg
-    short-id: "884b938083b628d2"
-  network: grpc
-  grpc-opts:
-    grpc-service-name: grpc
-  name: "\u8377\u5170_AF94AE"
+  name: "\u610F\u5927\u5229_2E47EF"
 - type: ss
   server: 202.50.253.81
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  name: "\u610F\u5927\u5229_5E6081"
+  name: "\u610F\u5927\u5229_0C588F"
 - type: vless
   server: 217.60.57.76
   port: 8443
@@ -203,46 +57,166 @@ proxies:
   uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
   tls: true
   servername: glyphs.larchstatic.com
-  client-fingerprint: chrome
+  client-fingerprint: edge
   reality-opts:
     public-key: 17-fqcIIoH1zjdxdokN-V7uOGx4aHzggiApZKyLXqQM
     short-id: "c41e35299956dfb4"
   flow: xtls-rprx-vision
-  name: "\u610F\u5927\u5229_108280"
+  name: "\u610F\u5927\u5229_080450"
 - type: ss
-  server: 202.50.253.45
+  server: 202.50.253.36
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  name: "\u610F\u5927\u5229_287A97"
+  name: "\u610F\u5927\u5229_1F0FE4"
 - type: ss
-  server: 202.50.253.63
+  server: 202.50.253.72
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  name: "\u610F\u5927\u5229_E684CC"
+  name: "\u610F\u5927\u5229_716D11"
+- type: ss
+  server: 47.254.149.216
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  name: "\u5FB7\u56FD_339E02"
+- type: vless
+  server: 196.196.148.85
+  port: 443
+  udp: true
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  servername: 5d0319t.nl7.h1clayd.click
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: "361d0dd59c70516f"
+  name: "\u8377\u5170_54A3B4"
+- type: ss
+  server: 47.254.171.1
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  name: "\u5FB7\u56FD_415EA0"
+- type: vless
+  server: 153.56.230.6
+  port: 443
+  udp: true
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  servername: 0592efg.us8.h1clayd.click
+  client-fingerprint: edge
+  reality-opts:
+    public-key: cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk
+    short-id: "bd8f712209a9c283"
+  network: grpc
+  grpc-opts:
+    grpc-service-name: "99f2107b03f8"
+  name: "\u7F8E\u56FD_2EFE30"
+- type: vless
+  server: free.fugui.lol
+  port: 19482
+  udp: true
+  uuid: a76b07ff-6fde-48d3-9c00-17a17ec3850d
+  tls: true
+  servername: swdist.apple.com
+  client-fingerprint: ios
+  reality-opts:
+    public-key: IjWYbHNrZb3UCQxsTJyekEOA3tHq42L6Jw3O8MmLYVQ
+    short-id: "fa514b83"
+  flow: xtls-rprx-vision
+  name: "\u5FB7\u56FD_8FBFC5"
+- type: vless
+  server: free.fugui.lol
+  port: 62015
+  udp: true
+  uuid: 36edddde-95f7-4f30-966e-6c19c737ef55
+  tls: true
+  servername: swdist.apple.com
+  client-fingerprint: ios
+  reality-opts:
+    public-key: IjWYbHNrZb3UCQxsTJyekEOA3tHq42L6Jw3O8MmLYVQ
+    short-id: "fa514b83"
+  flow: xtls-rprx-vision
+  name: "\u7F8E\u56FD_F75C14"
+- type: vless
+  server: 196.242.3.9
+  port: 443
+  udp: true
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  tls: true
+  servername: c12d96t.es7.h1clayd.click
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: 9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w
+    short-id: "81aa48dc17a132ee"
+  name: "\u897F\u73ED\u7259_8798A6"
+- type: vless
+  server: 6bf329t.nl22.h1clayd.shop
+  port: 443
+  udp: true
+  uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+  tls: true
+  servername: 6bf329t.nl22.h1clayd.shop
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: p35RUaaaItuoyNiCrLpGeStBUpEJMSiZ2AajdfhhmiM
+    short-id: "92aee92130b46fe2"
+  flow: xtls-rprx-vision
+  name: "\u8377\u5170_90AB3D"
+- type: ss
+  server: 202.50.253.99
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: "\u610F\u5927\u5229_9AD362"
 - type: ss
   server: 202.50.253.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  name: "\u610F\u5927\u5229_C97B3B"
-- type: vless
-  server: 89.124.94.227
-  port: 443
+  name: "\u610F\u5927\u5229_254BB3"
+- type: ss
+  server: 202.50.253.90
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  uuid: e3b4183a-a631-4afa-ba34-e092ed662b6c
+  name: "\u610F\u5927\u5229_A29C4D"
+- type: vless
+  server: free.fugui.lol
+  port: 51283
+  udp: true
+  uuid: ead3595f-4020-4e76-a3ec-c248e1a2f2f7
   tls: true
-  servername: data2.inboxlv.app
-  client-fingerprint: firefox
+  servername: swdist.apple.com
+  client-fingerprint: chrome
   reality-opts:
-    public-key: 12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM
-    short-id: ''
+    public-key: IjWYbHNrZb3UCQxsTJyekEOA3tHq42L6Jw3O8MmLYVQ
+    short-id: "fa514b83"
   flow: xtls-rprx-vision
-  name: "\u8377\u5170_D539A8"
+  name: "\u65B0\u52A0\u5761_C88CB0"
+- type: ss
+  server: 202.50.253.45
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: "\u610F\u5927\u5229_C7DC09"
+- type: ss
+  server: 202.50.253.63
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: "\u610F\u5927\u5229_98063E"
 - name: "\u8BF4\u660E-\u6765\u6E90: NodeToolBox"
   type: trojan
   server: 127.0.0.1
@@ -251,14 +225,14 @@ proxies:
   udp: true
   skip-cert-verify: true
 - name: "\u8BF4\u660E-\u6E05\u6D17\u7ED3\u679C: \u6E05\u7406 0 \u4E2A\u8282\u70B9\u3001\
-    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 126 \u4E2A\u5B57\u7B26"
+    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 134 \u4E2A\u5B57\u7B26"
   type: trojan
   server: 127.0.0.1
   port: 443
   password: dummy
   udp: true
   skip-cert-verify: true
-- name: "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-02 21:37 (CST)"
+- name: "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-04 01:54 (CST)"
   type: trojan
   server: 127.0.0.1
   port: 443
@@ -285,34 +259,34 @@ proxy-groups:
   proxies:
   - "\u8BF4\u660E-\u6765\u6E90: NodeToolBox"
   - "\u8BF4\u660E-\u6E05\u6D17\u7ED3\u679C: \u6E05\u7406 0 \u4E2A\u8282\u70B9\u3001\
-    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 126 \u4E2A\u5B57\u7B26"
-  - "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-02 21:37 (CST)"
+    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 134 \u4E2A\u5B57\u7B26"
+  - "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-04 01:54 (CST)"
   - "\u8BF4\u660E-\u4F5C\u8005: wzmwayne"
   - "\u8BF4\u660E-\u4ED3\u5E93: https://github.com/wzmwayne/proxy-node"
 - name: "\u8282\u70B9\u9009\u62E9"
   type: select
   proxies:
   - "8\u5143\u8001\u724C\u4E13\u7EBF\u673A\u573A\uFF1Acczzuu.top"
-  - "\u6CD5\u56FD_353D54"
-  - "\u5FB7\u56FD_C753BF"
-  - "\u5FB7\u56FD_DEF42B"
-  - "\u5FB7\u56FD_2E8FDB"
-  - "\u5FB7\u56FD_A0FDEA"
-  - "\u6CD5\u56FD_3ABB99"
-  - "\u5FB7\u56FD_5EBBB9"
-  - "\u8377\u5170_016A63"
-  - "\u610F\u5927\u5229_85AA04"
-  - "\u610F\u5927\u5229_0A85A6"
-  - "\u610F\u5927\u5229_1073ED"
-  - "\u7F8E\u56FD_7A0CA3"
-  - "\u897F\u73ED\u7259_417780"
-  - "\u7F8E\u56FD_FC30E1"
-  - "\u8377\u5170_AF94AE"
-  - "\u610F\u5927\u5229_5E6081"
-  - "\u610F\u5927\u5229_108280"
-  - "\u610F\u5927\u5229_287A97"
-  - "\u610F\u5927\u5229_E684CC"
-  - "\u610F\u5927\u5229_C97B3B"
-  - "\u8377\u5170_D539A8"
+  - "\u9999\u6E2F_EECC15"
+  - "\u610F\u5927\u5229_7D3BBD"
+  - "\u610F\u5927\u5229_2E47EF"
+  - "\u610F\u5927\u5229_0C588F"
+  - "\u610F\u5927\u5229_080450"
+  - "\u610F\u5927\u5229_1F0FE4"
+  - "\u610F\u5927\u5229_716D11"
+  - "\u5FB7\u56FD_339E02"
+  - "\u8377\u5170_54A3B4"
+  - "\u5FB7\u56FD_415EA0"
+  - "\u7F8E\u56FD_2EFE30"
+  - "\u5FB7\u56FD_8FBFC5"
+  - "\u7F8E\u56FD_F75C14"
+  - "\u897F\u73ED\u7259_8798A6"
+  - "\u8377\u5170_90AB3D"
+  - "\u610F\u5927\u5229_9AD362"
+  - "\u610F\u5927\u5229_254BB3"
+  - "\u610F\u5927\u5229_A29C4D"
+  - "\u65B0\u52A0\u5761_C88CB0"
+  - "\u610F\u5927\u5229_C7DC09"
+  - "\u610F\u5927\u5229_98063E"
 rules:
 - "MATCH,\u8282\u70B9\u9009\u62E9"
