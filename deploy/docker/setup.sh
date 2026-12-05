@@ -4,7 +4,7 @@ set -euo pipefail
 SRC="$(cd "$(dirname "$0")/../.." && pwd)"
 DST="${1:-$HOME/dockers/proxy-node}"
 
-mkdir -p "$DST/bin" "$DST/data/output"
+mkdir -p "$DST/bin" "$DST/data/output" "$DST/data/web"
 cp "$SRC/deploy/docker/Dockerfile" "$DST/"
 cp "$SRC/deploy/docker/docker-compose.yml" "$DST/"
 cp "$SRC/deploy/docker/loop.sh" "$DST/"

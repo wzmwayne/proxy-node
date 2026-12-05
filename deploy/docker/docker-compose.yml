@@ -32,6 +32,28 @@ services:
       --speed-timeout 5
       -o /app/output/aio-cn.yaml
 
+  # WebUI：极简界面（历史/启动/实时状态），局域网端口
+  proxy-node-web:
+    image: local/proxy-node:latest
+    container_name: proxy-node-web
+    mem_limit: 400m
+    memswap_limit: 400m
+    cpus: "2.0"
+    pids_limit: 512
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      GH_PROXY: ${GH_PROXY:-https://ghproxy.net}
+      WEB_PORT: "8099"
+      WEB_DATA: /app/webdata
+      MIHOMO_BIN: /usr/local/bin/mihomo
+    volumes:
+      - ./data/output:/app/output
+      - ./data/web:/app/webdata
+    ports:
+      - "0.0.0.0:8099:8099"
+    entrypoint: ["python3", "scripts/webui.py"]
+
   # 可选：手动测试档（--profile manual）
   # 合并全部节点起 mihomo，端口只绑宿主机回环，可用 SSH 隧道或本机客户端连接
   proxy-node-manual:

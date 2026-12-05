@@ -279,9 +279,30 @@ docker compose --profile loop up -d                     # 周期：每 6 小时�
 docker compose --profile manual up -d proxy-node-manual # 手动：合并/粗筛后起常驻代理
 ```
 
-> **端口暴露**：只有 `manual` 档开端口，且只绑宿主机回环（符合规范里"需要时写 127.0.0.1:PORT"）：
+### WebUI（极简，局域网）
+
+`proxy-node-web` 容器提供极简界面，**无鉴权**，LAN 端口 **8099**（仅内网查看/触发）：
+
+| 页面/接口 | 作用 |
+|---|---|
+| `/` | 当前运行状态（阶段/耗时/批次进度/实时日志末 120 行，3s 自动刷新）+ 启动表单 + 历史列表（按状态/模式筛选、分页） |
+| `POST /start` | 启动：`mode=full`（ghproxy 抓取→清洗→测试）或 `mode=local`（用现有来源），可带 `limit/speed_max_nodes/speed_concurrency/chunk_size` |
+| `/run/<id>` | 单次任务详情（参数、耗时、退出码、可达/测速/高速统计） |
+| `/log/<id>?page=N&size=M` | 完整日志分页 |
+| `/download/<id>` | 下载该次产物 `aio-cn.yaml` |
+| `/api/status`、`/api/history?page=&size=` | JSON 接口（脚本/监控用） |
+
+```bash
+docker compose up -d proxy-node-web      # http://<局域网IP>:8099/
+```
+
+> WebUI 常驻约 **13MB**；从 WebUI 触发的测试子进程同样受容器 `mem_limit: 400m` 约束（实测峰值 166MB / 单轮 130s）。
+> 同一时刻只允许一个测试任务，重复提交会提示"已有测试在运行"。
+
+> **端口暴露**：`web` 档按需求绑定**局域网** `8099`；`manual` 档仅绑宿主机回环：
 > `127.0.0.1:7890`（HTTP/SOCKS 混合代理）、`127.0.0.1:9090`（Clash API，可切节点/看延迟）。
-> 容器内为了 Docker 端口映射监听 `0.0.0.0`，但宿主机未发布到 LAN，局域网仍不可达。
+
+
 
 **资源约束**（compose 内已固定）：`mem_limit: 400m` + `memswap_limit: 400m` + `cpus: 2.0` + `pids_limit: 512`；
 延迟阶段分块（`--chunk-size 600`）避免一次性把上千节点塞进 mihomo；测速并发 16、单文件上限 4MB，避免打满家宽。
