@@ -379,13 +379,22 @@ def probe_delay_chunk(mihomo, chunk, args, t_start):
                  if n not in SKIP_NAMES and info.get("type") not in GROUP_TYPES]
         if not names:
             return ok, 0
+        total = len(names)
+        interval = max(1, total // 20)
+        done = 0
+        t0 = time.monotonic()
+        print(f"        批次开始: {total} 个节点,并发 {args.concurrency}", flush=True)
         with ThreadPoolExecutor(max_workers=args.concurrency) as ex:
             futs = {ex.submit(test_delay, core.ctrl_port, core.secret, n, args.timeout_ms): n
                     for n in names}
             for fut in as_completed(futs):
                 name, delay = fut.result()
+                done += 1
                 if delay is not None:
                     ok[name] = delay
+                if done % interval == 0 or done == total:
+                    print(f"        进度 {done}/{total} 可用 {len(ok)}"
+                          f"({time.monotonic() - t0:.0f}s)", flush=True)
     return ok, len(names)
 
 

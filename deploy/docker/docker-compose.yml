@@ -43,7 +43,7 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
-      GH_PROXY: ${GH_PROXY:-https://ghproxy.net}
+      GH_PROXY: ${GH_PROXY:-https://ghproxy.net,https://gh-proxy.com}
       WEB_PORT: "8099"
       WEB_DATA: /app/webdata
       MIHOMO_BIN: /usr/local/bin/mihomo
@@ -74,18 +74,3 @@ services:
       - "127.0.0.1:7890:7890"   # HTTP/SOCKS 混合代理
       - "127.0.0.1:9090:9090"   # Clash RESTful API
 
-  # 可选：每 6 小时自动跑一轮（--profile loop）
-  proxy-node-loop:
-    profiles: ["loop"]
-    image: local/proxy-node:latest
-    container_name: proxy-node-loop
-    mem_limit: 400m
-    memswap_limit: 400m
-    cpus: "2.0"
-    pids_limit: 512
-    restart: unless-stopped
-    environment:
-      TZ: Asia/Shanghai
-    volumes:
-      - ./data/output:/app/output
-    entrypoint: ["/bin/sh", "/app/loop.sh"]

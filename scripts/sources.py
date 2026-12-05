@@ -9,7 +9,9 @@ import os
 
 # 国内直连 GitHub 不稳:设置 GH_PROXY(例如 https://ghproxy.net)后,
 # **抓取节点文件**时会自动走该镜像;节点测速不走镜像(必须直连测真实速度)。
+# 支持逗号分隔多个镜像，按顺序尝试（如 "https://ghproxy.net,https://gh-proxy.com"）
 GH_PROXY = os.environ.get("GH_PROXY", "").rstrip("/")
+GH_PROXIES = [p.strip().rstrip("/") for p in GH_PROXY.split(",") if p.strip()]
 GITHUB_PREFIXES = (
     "https://raw.githubusercontent.com/",
     "https://github.com/",
@@ -19,11 +21,17 @@ GITHUB_PREFIXES = (
 )
 
 
+def mirror_urls(url: str):
+    """把 GitHub 链接改写为所有镜像链接(未配置 GH_PROXY 时返回空列表)。"""
+    if GH_PROXIES and url.startswith(GITHUB_PREFIXES):
+        return [f"{p}/{url}" for p in GH_PROXIES]
+    return []
+
+
 def mirror_url(url: str) -> str:
-    """把 GitHub 链接改写为镜像链接(未配置 GH_PROXY 时原样返回)。"""
-    if GH_PROXY and url.startswith(GITHUB_PREFIXES):
-        return f"{GH_PROXY}/{url}"
-    return url
+    """把 GitHub 链接改写为第一个镜像链接(未配置时原样返回)。"""
+    urls = mirror_urls(url)
+    return urls[0] if urls else url
 
 
 SOURCES = {

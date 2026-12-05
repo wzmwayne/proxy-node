@@ -271,11 +271,25 @@ cd ~/dockers/proxy-node
 docker compose build                   # 长任务建议放 tmux
 ```
 
-**三种运行档**：
+**常驻服务（推荐）**：`proxy-node-web` 常驻运行，所有操作在 Web 面板完成——手动跑、定时跑、看状态/历史/日志：
+
+```bash
+docker compose up -d proxy-node-web    # 常驻；打开 http://<局域网IP>:8099/
+```
+
+面板内 **常驻/定时** 区块可设置：启用/停用、间隔（小时，支持小数便于测试）、模式（全量 / 不抓取）、
+limit、测速上限、测速并发、分块；配置持久化在 `data/web/config.json`，容器重启后继续按计划执行。
+每次运行结束会更新"下次运行/上次结果"；同一时刻只跑一个任务。
+
+- **立即运行一次**：独立的参数表单（模式/limit/测速上限/测速并发/分块），只影响这一次，不改常驻配置；
+- **停止任务**：运行中页面有"停止任务"按钮，按进程组杀（含 mihomo/测试子进程），历史记为"已停止"，并把下次调度推后一个间隔；
+- **模式说明**：`全量` = 先经 GH_PROXY 抓取各来源最新订阅并清洗，再测速；`不抓取` = 跳过网络抓取，直接测 `data/output` 里已有文件（更快，但可能不是最新）；
+- **实时日志**：差分更新（只追加新行，不清屏），自动滚到底部；用户手动上翻时暂停跟随，回到底部自动恢复。
+
+**其他运行档**（CLI 用）：
 
 ```bash
 docker compose run --rm proxy-node                      # 单次：国内实测 -> data/output/aio-cn.yaml
-docker compose --profile loop up -d                     # 周期：每 6 小时跑一轮
 docker compose --profile manual up -d proxy-node-manual # 手动：合并/粗筛后起常驻代理
 ```
 
@@ -285,8 +299,11 @@ docker compose --profile manual up -d proxy-node-manual # 手动：合并/粗筛
 
 | 页面/接口 | 作用 |
 |---|---|
-| `/` | 当前运行状态（阶段/耗时/批次进度/实时日志末 120 行，3s 自动刷新）+ 启动表单 + 历史列表（按状态/模式筛选、分页） |
-| `POST /start` | 启动：`mode=full`（ghproxy 抓取→清洗→测试）或 `mode=local`（用现有来源），可带 `limit/speed_max_nodes/speed_concurrency/chunk_size` |
+| `/` | 当前运行状态（阶段/耗时/批次进度/实时日志差分滚动，3s 刷新）+ 立即运行表单 + 常驻配置 + 历史列表（按状态/模式筛选、分页） |
+| `POST /start` | 立即运行一次：`mode=full`（ghproxy 抓取→清洗→测试）或 `mode=local`（用现有来源） |
+| `POST /config` | 保存常驻配置：启用/停用、间隔小时、模式与 limit/测速参数 |
+| `POST /stop` | 停止当前任务（进程组） |
+| `/api/config` | 当前调度配置（JSON） |
 | `/run/<id>` | 单次任务详情（参数、耗时、退出码、可达/测速/高速统计） |
 | `/log/<id>?page=N&size=M` | 完整日志分页 |
 | `/download/<id>` | 下载该次产物 `aio-cn.yaml` |
@@ -298,6 +315,10 @@ docker compose up -d proxy-node-web      # http://<局域网IP>:8099/
 
 > WebUI 常驻约 **13MB**；从 WebUI 触发的测试子进程同样受容器 `mem_limit: 400m` 约束（实测峰值 166MB / 单轮 130s）。
 > 同一时刻只允许一个测试任务，重复提交会提示"已有测试在运行"。
+
+> **抓取镜像**：`GH_PROXY` 支持逗号分隔多镜像（默认 `https://ghproxy.net,https://gh-proxy.com`），
+> 逐个尝试后再回退直连；au1rxx 等仓库本身仍在正常更新（2026-12-05 实测其 `output/clash.yaml` 1751 个节点），
+> 抓取失败通常是镜像/网络问题，换镜像即可。
 
 > **端口暴露**：`web` 档按需求绑定**局域网** `8099`；`manual` 档仅绑宿主机回环：
 > `127.0.0.1:7890`（HTTP/SOCKS 混合代理）、`127.0.0.1:9090`（Clash API，可切节点/看延迟）。

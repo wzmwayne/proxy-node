@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import requests
 
-from sources import FETCH_URLS, GH_PROXY, mirror_url
+from sources import FETCH_URLS, GH_PROXY, GH_PROXIES, mirror_urls
 
 HEADERS = {"User-Agent": "proxy-node-bot/1.0"}
 RAW_NAME = "clash.raw.yaml"
@@ -34,9 +34,11 @@ def fetch_one(name, url):
     if os.path.exists(dst):
         os.unlink(dst)  # 失败时不会残留上一轮原始文件
 
-    urls = [(mirror_url(url), TIMEOUT)]
-    if urls[0][0] != url:
-        urls.append((url, DIRECT_TIMEOUT if GH_PROXY else TIMEOUT))  # 镜像失败回退直连
+    urls = [(m, TIMEOUT) for m in mirror_urls(url)]
+    if not urls:
+        urls = [(url, TIMEOUT)]
+    elif GH_PROXIES:
+        urls.append((url, DIRECT_TIMEOUT))  # 镜像全失败再回退直连(短超时)
     last_err = None
     for u, tmo in urls:
         try:

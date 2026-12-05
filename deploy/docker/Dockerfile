@@ -32,8 +32,7 @@ RUN echo "${MIHOMO_SHA}  /tmp/mihomo.gz" | sha256sum -c - \
  && rm -f /tmp/mihomo.gz
 
 COPY scripts /app/scripts
-COPY loop.sh /app/loop.sh
 COPY manual.sh /app/manual.sh
-RUN chmod +x /app/loop.sh /app/manual.sh
+RUN chmod +x /app/manual.sh
 
 ENTRYPOINT ["python3", "scripts/local_test_cn.py"]
