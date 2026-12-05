@@ -927,8 +927,9 @@ def main():
     # 5) 写出
     write_aio(aio, args.output)
     n_groups = len(aio["proxy-groups"])
-    print(f"[5/5] AIO 已写入 {args.output}: {len(good)} 个节点"
-          f"(Google 通过 {n_google} 个 / 低延迟 {n_fast} 个 / 优质 {n_quality} 个 / {n_groups} 个分组),"
+    n_aio = sum(1 for p in aio["proxies"] if not p["name"].startswith("说明-"))
+    print(f"[5/5] AIO 已写入 {args.output}: {n_aio} 个节点(Google 通过)"
+          f"(低延迟 {n_fast} 个 / 优质 {n_quality} 个 / {n_groups} 个分组),"
           f"耗时 {time.monotonic()-t_start:.0f}s")
 
 
