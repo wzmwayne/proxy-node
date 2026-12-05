@@ -101,7 +101,7 @@ def main():
     ap.add_argument("--chunk-size", type=int, default=0,
                     help="延迟阶段每批节点数(0=全部一次加载;内存紧张建议 400~800)")
     ap.add_argument("--timeout-ms", type=int, default=4500, help="单节点延迟测试超时")
-    ap.add_argument("--speed-concurrency", type=int, default=32, help="测速并发(国内家宽建议 16~48)")
+    ap.add_argument("--speed-concurrency", type=int, default=32, help="Google 测试并发(家宽建议 16~48)")
     ap.add_argument("--speed-max-nodes", type=int, default=0, help="最多测速多少个节点(0=全部可达)")
     ap.add_argument("--speed-bytes", type=int, default=20_000_000, help="单文件测速上限字节")
     ap.add_argument("--speed-timeout", type=float, default=5.0, help="单节点单文件测速超时(秒)")
@@ -111,7 +111,9 @@ def main():
     ap.add_argument("--speed-url", default="", help="自定义测速文件(逗号分隔,默认 release:test + Cloudflare)")
     ap.add_argument("--cn-speed", action="store_true",
                     help="国内模式:用国内镜像大文件替代 GitHub release 文件做测速目标(直连,不走镜像代理)")
-    ap.add_argument("--fast-threshold", type=float, default=2.0, help="高速节点阈值(MB/s)")
+    ap.add_argument("--lat-fast", type=int, default=1500, help="低延迟阈值(TTFB ms)")
+    ap.add_argument("--lat-quality", type=int, default=3000, help="优质阈值(TTFB ms)")
+    ap.add_argument("--fast-threshold", type=float, default=2.0, help="(兼容保留,不再使用)")
     ap.add_argument("--quality-min-speed", type=float, default=1.0, help="优质节点最低速度(MB/s)")
     ap.add_argument("--quality-max-delay", type=int, default=1500, help="优质节点最高延迟(ms)")
     ap.add_argument("--gh-proxy", default=None, help=f"GitHub 镜像(默认 {DEFAULT_GH_PROXY})")
@@ -185,7 +187,7 @@ def main():
         raise SystemExit("[FAIL] 没有可测的订阅文件(output/*/clash.yaml 为空),请先抓取")
     print(f"[*] 待测来源 {len(inputs)} 个: {[os.path.basename(os.path.dirname(p)) for p in inputs]}")
 
-    step("3/3 可达性 + 20MB 文件测速(本机网络直连)")
+    step("3/3 Google 随机搜索词页面测试(每节点冷却 3s)")
     cmd = [sys.executable, "scripts/test_nodes.py", *inputs,
            "-o", args.output, "--mihomo", mihomo,
            "--concurrency", str(args.concurrency),
@@ -193,11 +195,9 @@ def main():
            "--timeout-ms", str(args.timeout_ms),
            "--speed-concurrency", str(args.speed_concurrency),
            "--speed-timeout", str(args.speed_timeout),
-           "--speed-latency-timeout", str(args.speed_latency_timeout),
-           "--speed-bytes", str(args.speed_bytes),
-           "--fast-threshold", str(args.fast_threshold),
-           "--quality-min-speed", str(args.quality_min_speed),
-           "--quality-max-delay", str(args.quality_max_delay),
+           "--lat-fast", str(args.lat_fast),
+           "--lat-quality", str(args.lat_quality),
+           "--l2-cooldown", "3",
            "--net-label", NET_LABEL]
     if args.limit:
         cmd += ["--limit", str(args.limit)]
@@ -205,11 +205,7 @@ def main():
         cmd += ["--speed-max-nodes", str(args.speed_max_nodes)]
     if args.verbose:
         cmd += ["-v"]
-    if args.speed_url:
-        cmd += ["--speed-url", args.speed_url]
-    elif args.cn_speed:
-        cmd += ["--speed-url", ",".join(CN_SPEED_URLS)]
-        print(f"  [INFO] 国内模式测速文件: {CN_SPEED_URLS}")
+    print("  [INFO] 只做 Google 页面测试: https://www.google.com/search?q=<随机词> (每节点冷却 3s)")
     if run(cmd, env) != 0:
         raise SystemExit("[FAIL] AIO 生成失败,请查看上面的日志")
 
@@ -226,10 +222,10 @@ def main():
         with open(out_path, encoding="utf-8") as f:
             d = yaml.safe_load(f) or {}
         names = [p["name"] for p in d.get("proxies", []) if not p["name"].startswith("说明-")]
-        fast = sum(1 for n in names if n.startswith("[") and "MB/s" in n[:12]
-                   and float(n[1:n.index("MB/s")]) > args.fast_threshold)
-        tested = sum(1 for n in names if n.startswith("[") and "MB/s" in n[:12])
-        print(f"  精选节点 {len(names)} 个（有速度 {tested} 个,高速 >{args.fast_threshold:g}MB/s {fast} 个）")
+        l2_ok = sum(1 for n in names if n.startswith("[") and "ms]" in n[:12])
+        low = sum(1 for n in names if n.startswith("[") and "ms]" in n[:12]
+                  and int(n[1:n.index("ms")]) <= args.lat_fast)
+        print(f"  精选节点 {len(names)} 个（L2 通过 {l2_ok} 个,TTFB ≤{args.lat_fast}ms {low} 个）")
         for g in d.get("proxy-groups", []):
             print(f"    - {g['name']}: {len(g['proxies'])}")
     except Exception as e:  # 统计失败不影响产物

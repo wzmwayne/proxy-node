@@ -46,11 +46,11 @@ STATE = {
 
 PHASE_RE = re.compile(r"^\[(\d)/(\d)\]\s*(.*)")
 CHUNK_RE = re.compile(r"批次 (\d+)/(\d+): 实测 (\d+) 个,可用 (\d+)(?:\(累计可用 (\d+)/(\d+), (\d+)s\))?")
-SPEED_RE = re.compile(r"批次 (\d+)/(\d+): 测速成功 (\d+)/(\d+)")
-TOTAL_RE = re.compile(r"可达性测试: (\d+) 个节点,分 (\d+) 批")
-SPEED_TOTAL_RE = re.compile(r"测速 (\d+) 个节点,分 (\d+) 批")
-AVAIL_RE = re.compile(r"可达节点: (\d+)/(\d+)")
-FINAL_RE = re.compile(r"AIO 已写入 (\S+): (\d+) 个可用节点")
+SPEED_RE = re.compile(r"批次 (\d+)/(\d+): Google 通过 (\d+)/(\d+)")
+TOTAL_RE = re.compile(r"(?:可达性测试|Google 测试): (\d+) 个节点,分 (\d+) 批")
+SPEED_TOTAL_RE = re.compile(r"L2 页面探测: (\d+) 个节点,分 (\d+) 批")
+AVAIL_RE = re.compile(r"Google 通过: (\d+)/(\d+)")
+FINAL_RE = re.compile(r"AIO 已写入 (\S+): (\d+) 个节点")
 NODES_RE = re.compile(r"去重后待测节点: (\d+)")
 
 
@@ -173,12 +173,17 @@ def parse_line(line):
         m = PHASE_RE.match(s.strip())
         if m:
             STATE["phase"] = "[%s/%s] %s" % (m.group(1), m.group(2), m.group(3))
+        m = re.search(r"只做 Google 测试: (\d+) 个节点", s)
+        if m:
+            STATE["nodes"] = int(m.group(1))
         m = NODES_RE.search(s)
         if m:
             STATE["nodes"] = int(m.group(1))
         m = TOTAL_RE.search(s)
         if m:
             STATE["nodes"], STATE["chunks"] = int(m.group(1)), int(m.group(2))
+            if "Google 测试" in s:
+                STATE["speed_total"], STATE["speed_chunks"] = int(m.group(1)), int(m.group(2))
         m = CHUNK_RE.search(s)
         if m:
             STATE["chunk"], STATE["chunks"] = int(m.group(1)), int(m.group(2))
@@ -193,9 +198,9 @@ def parse_line(line):
         if m:
             STATE["speed_chunk"], STATE["speed_chunks"] = int(m.group(1)), int(m.group(2))
             STATE["speed_ok"] += int(m.group(3))
-        m = re.search(r"高速 \(>2MB/s\) (\d+) 个", s)
+        m = re.search(r"低延迟\(≤(\d+)ms\) (\d+) 个", s)
         if m:
-            STATE["fast"] = int(m.group(1))
+            STATE["fast"] = int(m.group(2))
         m = FINAL_RE.search(s)
         if m:
             STATE["final"] = int(m.group(2))
@@ -458,9 +463,9 @@ def render_index(q):
         mode_txt = "全量（抓取→清洗→测试）" if s["mode"] == "full" else "不抓取（测现有文件）"
         rows = [("状态", "运行中", ""), ("任务", s["id"], ""), ("模式", mode_txt, ""),
                 ("阶段", s["phase"], "phase"), ("已用时", "%ss" % s["elapsed"], "elapsed"),
-                ("节点", "%s/%s 可用" % (s["available"], s["nodes"]), "nodes"),
+                ("Google 通过", "%s/%s" % (s["available"], s["nodes"]), "nodes"),
                 ("延迟进度", "批次 %s/%s，实测 %s" % (s["chunk"], s["chunks"], s["tested"]), "chunk"),
-                ("测速进度", "批次 %s/%s，成功 %s/%s" % (s["speed_chunk"], s["speed_chunks"], s["speed_ok"], s["speed_total"]), "speed"),
+                ("Google 进度", "批次 %s/%s，通过 %s/%s" % (s["speed_chunk"], s["speed_chunks"], s["speed_ok"], s["speed_total"]), "speed"),
                 ("PID", s["pid"], "pid")]
         for k, v, f in rows:
             attr = (' data-f="%s"' % f) if f else ""
@@ -504,7 +509,7 @@ def render_index(q):
                 "间隔(小时) <input name=\"interval_hours\" size=\"5\" value=\"%s\"> "
                 "模式 <select name=\"mode\"><option value=\"full\"%s>全量（抓取最新→清洗→测试）</option><option value=\"local\"%s>不抓取（直接测现有文件）</option></select> "
                 "limit <input name=\"limit\" size=\"5\" value=\"%s\"> "
-                "测速上限 <input name=\"speed_max_nodes\" size=\"5\" value=\"%s\"> "
+                "L2 上限 <input name=\"speed_max_nodes\" size=\"5\" value=\"%s\"> "
                 "测速并发 <input name=\"speed_concurrency\" size=\"4\" value=\"%s\"> "
                 "分块 <input name=\"chunk_size\" size=\"4\" value=\"%s\"> "
                 "<button>保存配置</button></form>"
@@ -521,7 +526,7 @@ def render_index(q):
                 "<option value=\"full\"%s>全量（抓取最新→清洗→测试）</option>"
                 "<option value=\"local\"%s>不抓取（直接测现有文件）</option></select> "
                 "limit <input name=\"limit\" size=\"5\" value=\"%s\"> "
-                "测速上限 <input name=\"speed_max_nodes\" size=\"5\" value=\"%s\"> "
+                "L2 上限 <input name=\"speed_max_nodes\" size=\"5\" value=\"%s\"> "
                 "测速并发 <input name=\"speed_concurrency\" size=\"4\" value=\"%s\"> "
                 "分块 <input name=\"chunk_size\" size=\"4\" value=\"%s\"> "
                 "<button>立即运行一次</button></form>"
@@ -550,7 +555,7 @@ def render_index(q):
     body.append("<p>筛选: <a href=\"/?status=ok\">成功</a> <a href=\"/?status=fail\">失败</a> "
                 "<a href=\"/?mode=full\">全量</a> <a href=\"/?mode=local\">仅测试</a> <a href=\"/\">全部</a></p>")
     body.append("<table><tr><th>时间</th><th>模式</th><th>结果</th><th>耗时</th>"
-                "<th>可达</th><th>有速度/高速</th><th>产物</th><th>操作</th></tr>")
+                "<th>Google通过</th><th>低延迟/优质</th><th>产物</th><th>操作</th></tr>")
     for h in rows:
         sm = h.get("summary") or {}
         body.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%ss</td>"
@@ -589,7 +594,7 @@ def render_run(rid):
             ("开始", meta.get("started_at")), ("耗时", "%ss" % meta.get("duration")),
             ("退出码", meta.get("exit")), ("参数", " ".join(meta.get("args") or [])),
             ("可达", "%s/%s" % (sm.get("available"), sm.get("nodes"))),
-            ("测速成功", sm.get("speed_ok")), ("高速", sm.get("fast")), ("最终", sm.get("final"))]
+            ("L2 通过", sm.get("speed_ok")), ("低延迟", sm.get("fast")), ("最终", sm.get("final"))]
     body = ["<table>"]
     for k, v in rows:
         body.append("<tr><th>%s</th><td>%s</td></tr>" % (esc(k), esc(v)))

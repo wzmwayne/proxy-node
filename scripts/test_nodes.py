@@ -23,7 +23,9 @@ import hashlib
 import json
 import os
 import random
+import secrets
 import shutil
+import statistics
 import socket
 import string
 import subprocess
@@ -90,7 +92,8 @@ def _annotation_re():
 
     global ANNOTATION_RE
     if ANNOTATION_RE is None:
-        ANNOTATION_RE = re.compile(r"^\[(?:\d+(?:\.\d+)?\s*MB/s|测速失败|未测速)\]\s+")
+        ANNOTATION_RE = re.compile(
+            r"^\[(?:\d+(?:\.\d+)?\s*(?:MB/s|ms)|测速失败|未测速|未测L2|L2:[a-z0-9_-]+|L2失败)\]\s+")
     return ANNOTATION_RE
 
 
@@ -355,6 +358,126 @@ def measure_node(port, urls, args, weights=None):
     return (avg if avg is not None else 0.0), rates, detail, lat
 
 
+L2_WORDS = """amber anchor arrow autumn basket beacon bracket bridge cactus
+canyon carpet castle cinder copper cotton crystal dolphin dragon ember falcon feather
+forest garden glacier granite harbor helmet island jacket jungle kettle lantern
+lemon maple marble meadow meteor mirror monkey nectar nickel orchard oyster
+pebble pepper pirate planet pocket powder quartz rabbit rocket saddle
+salmon shadow silver socket spider spring squash stone sunset timber
+tower tunnel velvet violet walnut whisper window winter yellow zephyr""".split()
+
+L2_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+         "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
+L2_HEADERS = {
+    "User-Agent": L2_UA,
+    "Accept-Language": "en-US,en;q=0.9",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+}
+# Google 新版结果页是 JS 渲染,搜索词可能出现在 90KB+ 处,读取上限放宽到 256KB
+L2_MAX_BYTES = 256 * 1024
+
+
+def l2_query():
+    """生成随机搜索词(3 个词 + 随机后缀)与 Google 搜索 URL。"""
+    token = "-".join(random.choice(L2_WORDS) for _ in range(3)) + "-" + secrets.token_hex(4)
+    url = "https://www.google.com/search?q=%s&hl=en&gbv=1&num=1" % urllib.parse.quote(token)
+    return token, url
+
+
+def probe_l2(port, url, token, timeout):
+    """经 127.0.0.1:port 请求 Google 搜索页,返回 (ok, kind, ttfb_ms, total_ms, err)。"""
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({
+        "http": "http://127.0.0.1:%d" % port,
+        "https": "http://127.0.0.1:%d" % port,
+    }))
+    req = urllib.request.Request(url, headers=L2_HEADERS)
+    t0 = time.monotonic()
+    t_first = None
+    buf = b""
+    status = 0
+    try:
+        with opener.open(req, timeout=timeout) as r:
+            status = r.status
+            while len(buf) < L2_MAX_BYTES:
+                chunk = r.read(8192)
+                if not chunk:
+                    break
+                if t_first is None:
+                    t_first = time.monotonic()
+                buf += chunk
+                if token.encode() in buf.lower():
+                    break
+                if time.monotonic() - t0 > timeout:
+                    break
+    except urllib.error.HTTPError as e:
+        status = e.code
+    except Exception as e:  # noqa: BLE001
+        return False, "err", None, None, ("%s: %s" % (type(e).__name__, e))[:80]
+    total = (time.monotonic() - t0) * 1000
+    ttfb = (t_first - t0) * 1000 if t_first else None
+    low = buf.lower()
+    if status == 429:
+        kind = "429"
+    elif status in (403, 451, 503):
+        kind = "blocked"
+    elif b"unusual traffic" in low or b"captcha" in low or b"/sorry/" in low:
+        kind = "captcha"
+    elif status == 200 and token.encode() in low:
+        kind = "ok"
+    elif not buf:
+        kind = "empty"
+    else:
+        kind = "badpage"
+    return (kind == "ok"), kind, ttfb, total, ""
+
+
+def measure_l2_node(port, args):
+    """L2: Google 随机搜索词页面加载;每次尝试前冷却(默认 3s);429/验证码/异常页换词重试一次。"""
+    cool = max(0.0, getattr(args, "l2_cooldown", 3.0))
+    time.sleep(cool)
+    token, url = l2_query()
+    ok, kind, ttfb, total, err = probe_l2(port, url, token, args.speed_timeout)
+    if not ok and kind in ("429", "captcha", "badpage"):
+        time.sleep(cool)
+        token, url = l2_query()
+        ok, kind, ttfb, total, err = probe_l2(port, url, token, args.speed_timeout)
+    return (True, "ok", ttfb) if ok else (False, kind, None)
+
+
+def run_l2_batch(mihomo, batch, args, ports):
+    """对一批节点启动出口绑定监听器,并发做 L2 页面探测。"""
+    listeners = [
+        {"name": "l2-%d" % i, "type": "mixed", "port": ports[i],
+         "listen": "127.0.0.1", "proxy": p["name"]}
+        for i, p in enumerate(batch)
+    ]
+    out = {}
+    core = Core(mihomo, batch, ["MATCH,DIRECT"], listeners=listeners)
+    try:
+        core.start(wait=30, wait_ports=ports)
+    except SystemExit as e:
+        core.stop()
+        print("      [WARN] L2 内核启动失败,跳过本批 %d 个节点: %s" % (len(batch), e))
+        return {p["name"]: (False, "start-fail", None) for p in batch}
+    try:
+        with ThreadPoolExecutor(max_workers=len(batch)) as ex:
+            futs = {ex.submit(measure_l2_node, ports[i], args): p["name"]
+                    for i, p in enumerate(batch)}
+            for fut in as_completed(futs):
+                name = futs[fut]
+                try:
+                    rec = fut.result()
+                except Exception as e:  # noqa: BLE001
+                    rec = (False, "err", None)
+                out[name] = rec
+                if args.verbose:
+                    print("        %-34s L2 %-8s ttfb %s" %
+                          (name[:34], rec[1], ("%.0fms" % rec[2]) if rec[2] else "-"))
+    finally:
+        core.stop()
+    return out
+
+
 DROP_PROXY_TYPES = {"http", "https"}
 
 
@@ -444,102 +567,106 @@ def load_inputs(inputs, drop_types=None):
     return list(merged.values()), per_source, dup_names, src_of_name, dropped
 
 
-def build_aio(good, speeds, tested, threshold, n_inputs, speed_label, speed_enabled,
-              src_of_name, quality_min_speed, quality_max_delay, target_summary="",
-              tested_names=None, net_label="", delay_tested=True):
-    tested_names = tested_names or set()
-    """good: [(proxy, delay)];speeds: {name: MB/s or None};src_of_name: {name: 来源标识}
+def build_aio(good, l2, tested, lat_fast, lat_quality, n_inputs, l2_enabled,
+              src_of_name, tested_names=None, net_label="", delay_tested=True):
+    """good: [(proxy, l1_delay_ms)]; l2: {name: (ok, kind, ttfb_ms)}; tested: L1 总数。
 
-    生成分组:
-      说明 / ⚡ 高速节点 / 🏅 优质节点 / 🚀 节点选择(全部精选) / ♻️ 自动选择 /
-      📦 <来源> 各来源精选(仅保留测速后的存活节点)
+    分组(按 L2 页面加载延时):
+      说明 / ⚡ 低延迟节点(<=lat_fast) / 🏅 优质节点(<=lat_quality) /
+      🚀 节点选择(全部精选) / ♻️ 自动选择 / 📦 各来源
     """
+    tested_names = tested_names or set()
     fast, quality_only, rest = [], [], []
     for p, delay in good:
-        rate = speeds.get(p["name"])
-        is_fast = rate is not None and rate > threshold
-        is_quality = (rate is not None and rate >= quality_min_speed
-                      and (delay is None or delay <= quality_max_delay))
-        if is_fast:
-            fast.append((p, delay, rate))
-        elif is_quality:
-            quality_only.append((p, delay, rate))
+        rec = l2.get(p["name"])
+        ok2, kind, ttfb = rec if rec else (None, "untested", None)
+        item = (p, delay, ok2, kind, ttfb)
+        if ok2 and ttfb is not None and ttfb <= lat_fast:
+            fast.append(item)
+        elif ok2 and ttfb is not None and ttfb <= lat_quality:
+            quality_only.append(item)
         else:
-            rest.append((p, delay, rate))
-    fast.sort(key=lambda x: -x[2])
-    quality_only.sort(key=lambda x: (-x[2], x[1] if x[1] is not None else 10 ** 9))
+            rest.append(item)
+    fast.sort(key=lambda x: x[4])
+    quality_only.sort(key=lambda x: x[4])
     rest.sort(key=lambda x: (x[1] is None, x[1] or 0))
-    quality = quality_only                 # 与"高速"互斥,两组不重叠
-    ordered = fast + quality_only + rest   # 全部精选:高速 -> 优质 -> 其余按延迟
+    ordered = [it for it in (fast + quality_only + rest) if it[2]]  # 只保留 Google 通过
 
-    def annotate(p, rate):
+    def annotate(p, ok2, kind, ttfb):
         base = strip_annotation(p["name"])
-        if not speed_enabled or p["name"] not in tested_names:
-            tag = "[未测速]"          # 本轮没有对它做测速(例如受 --speed-max-nodes 限制)
-        elif rate is None:
-            tag = "[测速失败]"
+        if not l2_enabled or p["name"] not in tested_names:
+            tag = "[未测L2]"
+        elif ok2 and ttfb is not None:
+            tag = "[%.0fms]" % ttfb
+        elif kind in ("429", "captcha", "blocked", "badpage"):
+            tag = "[L2:%s]" % kind
         else:
-            tag = f"[{rate:.1f}MB/s]"
-        return dict(p, name=f"{tag} {base}")
+            tag = "[L2失败]"
+        return dict(p, name="%s %s" % (tag, base))
 
-    annotated = [annotate(p, r) for p, _, r in ordered]
-    names = [p["name"] for p in annotated]
-    name_of = {id(p): a["name"] for (p, _, _), a in zip(ordered, annotated)}
-    fast_names = [name_of[id(p)] for p, _, _ in fast]
-    quality_names = [name_of[id(p)] for p, _, _ in quality]
+    annotated = [annotate(p, o, k, t) for p, _, o, k, t in ordered]
+    names = [a["name"] for a in annotated]
+    name_of = {}
+    for (p, _, _, _, _), a in zip(ordered, annotated):
+        name_of[id(p)] = a["name"]
+    fast_names = [name_of[id(p)] for p, _, _, _, _ in fast]
+    quality_names = [name_of[id(p)] for p, _, _, _, _ in quality_only]
+
+    ttfts = [t for _, _, o, _, t in ordered if o and t is not None]
+    n_ok = len(ttfts)
+    med = statistics.median(ttfts) if ttfts else 0
+    p90 = 0
+    if ttfts:
+        ss = sorted(ttfts)
+        p90 = ss[min(len(ss) - 1, int(len(ss) * 0.9))]
+    kinds = {}
+    for p, _ in good:
+        rec = l2.get(p["name"])
+        if rec and not rec[0]:
+            kinds[rec[1]] = kinds.get(rec[1], 0) + 1
 
     now = time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() + 8 * 3600))
-    fake_names = [f"说明-来源: AIO 精选(合并 {n_inputs} 个来源)"]
+    fake_names = ["说明-来源: AIO 精选(合并 %d 个来源)" % n_inputs]
     if net_label:
-        fake_names.append(f"说明-测试网络: {net_label}")
-    if delay_tested:
-        fake_names.append(f"说明-延迟测试: {len(good)}/{tested} 节点通过 generate_204")
+        fake_names.append("说明-测试网络: %s" % net_label)
+    fake_names.append("说明-探测: 只做 Google 随机搜索词(每节点冷却 3s,不做 generate_204)")
+    fake_names.append("说明-精简: 测试 %d 个,Google 通过 %d 个,写入 AIO %d 个"
+                      % (len(good), n_ok, len(ordered)))
+    if l2_enabled:
+        fake_names.append("说明-L2 探测: %d/%d 个节点通过 Google 随机搜索词"
+                          % (n_ok, len(tested_names)))
+        fake_names.append("说明-TTFB: 中位 %.0f ms / P90 %.0f ms(L2 通过节点)" % (med, p90))
+        if kinds:
+            fake_names.append("说明-L2 失败分类: " +
+                              ", ".join("%s %d" % (k, v) for k, v in sorted(kinds.items())))
+        fake_names.append("说明-低延迟节点: ≤%g ms 共 %d 个" % (lat_fast, len(fast)))
+        fake_names.append("说明-优质节点: ≤%g ms 共 %d 个(与低延迟组互斥)"
+                          % (lat_quality, len(quality_only)))
     else:
-        fake_names.append("说明-延迟测试: 本次跳过(手动参数),优质节点仅按速度判定")
-    if speed_enabled:
-        fake_names.append(
-            f"说明-测速: {len(fast)} 个节点 > {threshold:g} MB/s({speed_label}实测)"
-        )
-        fake_names.append(f"说明-测速覆盖: {len(tested_names)}/{len(good)} 个可达节点")
-        if target_summary:
-            fake_names.append(f"说明-测速分项: {target_summary}")
-        fake_names.append(
-            f"说明-优质节点: {quality_min_speed:g}~{threshold:g} MB/s 且延迟 ≤ "
-            f"{quality_max_delay} ms(与高速互斥,共 {len(quality)} 个)"
-        )
-    else:
-        fake_names.append("说明-测速: 本次跳过(测试文件不可达)")
+        fake_names.append("说明-L2 探测: 本次跳过(--no-speed)")
     fake_names += [
-        f"说明-更新时间: {now} (CST)",
-        f"说明-作者: {AUTHOR}",
-        f"说明-仓库: {REPO}",
+        "说明-更新时间: %s (CST)" % now,
+        "说明-作者: %s" % AUTHOR,
+        "说明-仓库: %s" % REPO,
     ]
 
     groups = [{"name": "说明", "type": "select", "proxies": fake_names}]
-    groups.append({
-        "name": f"⚡ 高速节点(>{threshold:g}MB/s)",
-        "type": "select",
-        "proxies": fast_names or ["DIRECT"],
-    })
-    groups.append({"name": "🏅 优质节点", "type": "select", "proxies": quality_names or ["DIRECT"]})
+    groups.append({"name": "⚡ 低延迟节点(≤%g ms)" % lat_fast,
+                   "type": "select", "proxies": fast_names or ["DIRECT"]})
+    groups.append({"name": "🏅 优质节点(≤%g ms)" % lat_quality,
+                   "type": "select", "proxies": quality_names or ["DIRECT"]})
     groups.append({"name": "🚀 节点选择(全部精选)", "type": "select", "proxies": names})
-    groups.append({
-        "name": "♻️ 自动选择",
-        "type": "url-test",
-        "url": TEST_URL,
-        "interval": 300,
-        "proxies": names,
-    })
+    groups.append({"name": "♻️ 自动选择", "type": "url-test", "url": TEST_URL,
+                   "interval": 300, "proxies": names})
 
-    # 每个来源一个标签页(仅含该来源通过延迟+测速的精选节点)
     per_src = {}
-    for p, _, _ in ordered:
+    for (p, _, _, _, _), a in zip(ordered, annotated):
         src = src_of_name.get(p["name"], "")
         if src:
-            per_src.setdefault(src, []).append(name_of[id(p)])
+            per_src.setdefault(src, []).append(a["name"])
     for src, members in per_src.items():
         label = SOURCES.get(src, (src, ""))[0]
-        groups.append({"name": f"📦 {label}", "type": "select", "proxies": members})
+        groups.append({"name": "📦 %s" % label, "type": "select", "proxies": members})
     src_stat = {SOURCES.get(s, (s, ""))[0]: len(m) for s, m in per_src.items()}
 
     return {
@@ -552,7 +679,7 @@ def build_aio(good, speeds, tested, threshold, n_inputs, speed_label, speed_enab
         "proxies": [fake_proxy(n) for n in fake_names] + annotated,
         "proxy-groups": groups,
         "rules": ["MATCH,🚀 节点选择(全部精选)"],
-    }, len(fast), len(quality), src_stat
+    }, len(fast), len(quality_only), src_stat
 
 
 def build_merge_only(proxies, n_inputs, src_of_name, net_label=""):
@@ -680,7 +807,7 @@ def main():
                     help="延迟阶段每批节点数(0=全部一次加载;小内存机器建议 400~800)")
     ap.add_argument("--keep-http", action="store_true",
                     help="保留 http/https 代理节点(默认粗筛剔除,节省时间)")
-    ap.add_argument("--no-speed", action="store_true", help="跳过测速阶段")
+    ap.add_argument("--no-speed", action="store_true", help="跳过 L2 页面探测阶段")
     ap.add_argument("--merge-only", action="store_true",
                     help="完全不测试,直接把各来源节点合并成 AIO(不等同于 --no-delay --no-speed)")
     ap.add_argument("--speed-url", default=os.environ.get("SPEED_TEST_URL", ""),
@@ -699,8 +826,14 @@ def main():
                     help="有效测速的最小字节数,低于此值且耗时很短视为被截断,判为失败")
     ap.add_argument("--speed-min-window", type=float, default=0.2,
                     help="提前结束所需的最小采样窗口(秒),避免瞬时突发被当成持续速度")
-    ap.add_argument("--speed-max-nodes", type=int, default=0, help="最多测速多少个节点(0=全部可达节点)")
-    ap.add_argument("--fast-threshold", type=float, default=2.0, help="高速节点阈值(MB/s)")
+    ap.add_argument("--speed-max-nodes", type=int, default=0, help="最多测多少个节点(0=全部)")
+    ap.add_argument("--l2-cooldown", type=float, default=3.0,
+                    help="每个节点 Google 测试前的冷却秒数(默认 3s)")
+    ap.add_argument("--fast-threshold", type=float, default=2.0, help="(兼容保留,不再使用)")
+    ap.add_argument("--lat-fast", type=int, default=1500,
+                    help="低延迟组阈值(TTFB ms,国内→Google 页面加载,默认 1500)")
+    ap.add_argument("--lat-quality", type=int, default=3000,
+                    help="优质组阈值(TTFB ms,默认 3000)")
     ap.add_argument("--net-label", default="", help="测试网络标注(写入说明节点,如'国内本地网络')")
     ap.add_argument("--speed-weight-cloudflare", type=float, default=SPEED_WEIGHTS["cloudflare"],
                     help="Cloudflare 测速文件权重(默认 0.6,高于 release 文件)")
@@ -741,99 +874,61 @@ def main():
 
     mihomo = find_mihomo(args.mihomo)
 
-    # 2) 可达性(延迟)测试
-    if args.no_delay:
-        ok = {p["name"]: None for p in proxies}
-        total = len(proxies)
-        print(f"[2/5] 延迟测试: 已跳过(--no-delay),{total} 个节点全部视为可用")
-    else:
-        chunk_size = args.chunk_size or len(proxies)
-        chunks = [proxies[i:i + chunk_size] for i in range(0, len(proxies), chunk_size)]
-        ok, total = {}, 0
-        print(f"[2/5] 可达性测试: {len(proxies)} 个节点,分 {len(chunks)} 批"
-              f"(每批 {chunk_size},并发 {args.concurrency}) -> generate_204")
-        for ci, chunk in enumerate(chunks, 1):
-            got, tested = probe_delay_chunk(mihomo, chunk, args, t_start)
-            ok.update(got)
-            total += tested
-            print(f"        批次 {ci}/{len(chunks)}: 实测 {tested} 个,可用 {len(got)}"
-                  f"(累计可用 {len(ok)}/{total}, {time.monotonic()-t_start:.0f}s)", flush=True)
-        print(f"        可达节点: {len(ok)}/{total}")
-        if not ok:
-            raise SystemExit("[FAIL] 全部节点不可达,不生成 AIO")
+    # 2) 只做 Google 页面测试（已取消 generate_204 可达性阶段）
+    ok = {p["name"]: None for p in proxies}
+    total = len(proxies)
+    print(f"[2/5] 只做 Google 测试: {total} 个节点(每节点冷却 {args.l2_cooldown:g}s),"
+          f"不做 generate_204 可达性")
 
-    # 3) 测速
+    # 3) Google 随机搜索词页面测试
     by_name = {p["name"]: p for p in proxies}
-    candidates = sorted(ok, key=lambda n: (ok[n] is None, ok[n] or 0))
+    candidates = [p["name"] for p in proxies]
     if args.speed_max_nodes:
         candidates = candidates[:args.speed_max_nodes]
-    speeds = {n: None for n in ok}
-    delays = {n: ok[n] for n in ok}
-    speed_tested = set()
-    speed_enabled = False
-    speed_label = "测试文件"
-    target_stats = {}
-    target_summary = ""
+    delays = {n: None for n in ok}
+    l2 = {}
+    l2_tested = set()
+    l2_enabled = False
     if args.no_speed:
-        print("[3/5] 测速: 已跳过(--no-speed)")
+        print("[3/5] Google 测试: 已跳过(--no-speed)")
     else:
-        print(f"[3/5] 测速文件探测(全部可达的都测): {speed_urls}")
-        active_urls = pick_speed_urls(speed_urls)
-        if not active_urls:
-            print("        [WARN] 测试文件直连不可达,跳过测速(节点名标注为 [未测速])")
-        else:
-            speed_enabled = True
-            speed_label = f"{args.speed_bytes // 1000000}MB 文件"
-            batches = [candidates[i:i + args.speed_concurrency]
-                       for i in range(0, len(candidates), args.speed_concurrency)]
-            print(f"        测速文件 {len(active_urls)} 个: {active_urls}")
-            print(f"        测速 {len(candidates)} 个节点,分 {len(batches)} 批,"
-                  f"每批 {args.speed_concurrency} 并发,单文件上限 "
-                  f"{args.speed_bytes/1e6:.0f}MB/{args.speed_timeout:g}s")
-            weights = {"cloudflare": args.speed_weight_cloudflare,
-                       "release": args.speed_weight_release}
-            print(f"        权重(加权平均): cloudflare {weights['cloudflare']:g} / "
-                  f"release {weights['release']:g}")
-            for bi, batch in enumerate(batches, 1):
-                ports = find_free_ports(len(batch))
-                res = run_speed_batch(mihomo, [by_name[n] for n in batch], active_urls,
-                                      args, ports, weights)
-                for n, (best, rates, lat) in res.items():
-                    speeds[n] = best
-                    speed_tested.add(n)
-                    if lat is not None:
-                        delays[n] = lat  # 测速前复测的延时,用于优质判定
-                    for tag, rate in rates.items():
-                        target_stats.setdefault(tag, []).append(rate)
-                got = sum(1 for v, _, _ in res.values() if v is not None)
-                fast_n = sum(1 for v, _, _ in res.values() if v is not None and v > args.fast_threshold)
-                print(f"        批次 {bi}/{len(batches)}: 测速成功 {got}/{len(batch)},"
-                      f"高速 {fast_n} ({time.monotonic()-t_start:.0f}s)", flush=True)
-            if target_stats:
-                target_summary = ", ".join(
-                    f"{tag}(w={weights.get(tag, 0.5):g}) {sum(v)/len(v):.1f}MB/s/{len(v)}个"
-                    for tag, v in sorted(target_stats.items()))
-                print(f"        各测速文件平均速度: {target_summary}")
+        l2_enabled = True
+        batches = [candidates[i:i + args.speed_concurrency]
+                   for i in range(0, len(candidates), args.speed_concurrency)]
+        print(f"[3/5] Google 测试: {len(candidates)} 个节点,分 {len(batches)} 批"
+              f"(每批 {args.speed_concurrency} 并发) -> 随机搜索词页面")
+        for bi, batch in enumerate(batches, 1):
+            ports = find_free_ports(len(batch))
+            res = run_l2_batch(mihomo, [by_name[n] for n in batch], args, ports)
+            for n, rec in res.items():
+                l2[n] = rec
+                l2_tested.add(n)
+            passed = sum(1 for v in res.values() if v[0])
+            ttfbs = [v[2] for v in res.values() if v[0] and v[2] is not None]
+            med = statistics.median(ttfbs) if ttfbs else 0
+            print(f"        批次 {bi}/{len(batches)}: Google 通过 {passed}/{len(batch)},"
+                  f"中位 TTFB {med:.0f}ms ({time.monotonic()-t_start:.0f}s)", flush=True)
+        n_pass = sum(1 for v in l2.values() if v[0])
+        print(f"        Google 通过: {n_pass}/{len(l2)}")
 
-    # 4) 排序 / 分组 / 标注(延时用测速前复测的新鲜值)
+    # 4) 排序 / 分组 / 标注
     good = [(by_name[n], delays[n]) for n in ok]
     aio, n_fast, n_quality, src_stat = build_aio(
-        good, speeds, total, args.fast_threshold, len(args.inputs),
-        speed_label, speed_enabled, src_of_name,
-        args.quality_min_speed, args.quality_max_delay, target_summary,
-        tested_names=speed_tested, net_label=args.net_label,
-        delay_tested=not args.no_delay,
+        good, l2, total, args.lat_fast, args.lat_quality, len(args.inputs),
+        l2_enabled, src_of_name, tested_names=l2_tested,
+        net_label=args.net_label, delay_tested=not args.no_delay,
     )
-    print(f"[4/5] 生成 AIO: 全部精选 {len(good)} 个,"
-          f"高速(>{args.fast_threshold:g}MB/s) {n_fast} 个,优质 {n_quality} 个")
+    n_google = sum(1 for v in l2.values() if v[0])
+    print(f"[4/5] 生成 AIO: 共 {len(good)} 个,Google 通过 {n_google} 个,"
+          f"低延迟(≤{args.lat_fast:g}ms) {n_fast} 个,优质(≤{args.lat_quality:g}ms) {n_quality} 个")
     for label, n in src_stat.items():
         print(f"        📦 {label}: {n} 个精选节点")
 
     # 5) 写出
     write_aio(aio, args.output)
     n_groups = len(aio["proxy-groups"])
-    print(f"[5/5] AIO 已写入 {args.output}: {len(good)} 个可用节点"
-          f"(高速 {n_fast} 个 / 优质 {n_quality} 个 / {n_groups} 个分组),"
+    print(f"[5/5] AIO 已写入 {args.output}: {len(good)} 个节点"
+          f"(Google 通过 {n_google} 个 / 低延迟 {n_fast} 个 / 优质 {n_quality} 个 / {n_groups} 个分组),"
           f"耗时 {time.monotonic()-t_start:.0f}s")
 
 
