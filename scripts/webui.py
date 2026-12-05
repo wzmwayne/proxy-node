@@ -555,7 +555,7 @@ def render_index(q):
     body.append("<p>筛选: <a href=\"/?status=ok\">成功</a> <a href=\"/?status=fail\">失败</a> "
                 "<a href=\"/?mode=full\">全量</a> <a href=\"/?mode=local\">仅测试</a> <a href=\"/\">全部</a></p>")
     body.append("<table><tr><th>时间</th><th>模式</th><th>结果</th><th>耗时</th>"
-                "<th>Google通过</th><th>低延迟/优质</th><th>产物</th><th>操作</th></tr>")
+                "<th>Google通过</th><th>Google/低延迟</th><th>产物</th><th>操作</th></tr>")
     for h in rows:
         sm = h.get("summary") or {}
         body.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%ss</td>"
