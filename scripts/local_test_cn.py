@@ -98,6 +98,8 @@ def main():
     ap.add_argument("-o", "--output", default=DEFAULT_OUTPUT, help=f"输出路径(默认 {DEFAULT_OUTPUT})")
     ap.add_argument("--limit", type=int, default=0, help="只测前 N 个节点(省流量/快速验证)")
     ap.add_argument("--concurrency", type=int, default=128, help="可达性测试并发")
+    ap.add_argument("--chunk-size", type=int, default=0,
+                    help="延迟阶段每批节点数(0=全部一次加载;内存紧张建议 400~800)")
     ap.add_argument("--timeout-ms", type=int, default=4500, help="单节点延迟测试超时")
     ap.add_argument("--speed-concurrency", type=int, default=32, help="测速并发(国内家宽建议 16~48)")
     ap.add_argument("--speed-max-nodes", type=int, default=0, help="最多测速多少个节点(0=全部可达)")
@@ -187,6 +189,7 @@ def main():
     cmd = [sys.executable, "scripts/test_nodes.py", *inputs,
            "-o", args.output, "--mihomo", mihomo,
            "--concurrency", str(args.concurrency),
+           "--chunk-size", str(args.chunk_size),
            "--timeout-ms", str(args.timeout_ms),
            "--speed-concurrency", str(args.speed_concurrency),
            "--speed-timeout", str(args.speed_timeout),

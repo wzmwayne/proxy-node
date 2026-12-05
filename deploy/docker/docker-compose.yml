@@ -1,0 +1,69 @@
+# 私人测速栈：一个目录一个栈，name: 前缀区分
+# 部署：~/dockers/proxy-node/{Dockerfile,docker-compose.yml,requirements.txt,scripts/,bin/,data/}
+# 单次运行：docker compose run --rm proxy-node
+# 周期运行：docker compose --profile loop up -d
+name: proxy-node
+
+services:
+  proxy-node:
+    build:
+      context: .
+      args:
+        MIHOMO_SHA: 840d0c8f56b2a24e6161f0c0870af2a3cd50662008ae6a071789ae0dc4185cf9
+    image: local/proxy-node:latest
+    container_name: proxy-node
+    mem_limit: 400m
+    memswap_limit: 400m
+    cpus: "2.0"
+    pids_limit: 512
+    restart: "no"
+    environment:
+      TZ: Asia/Shanghai
+      GH_PROXY: ${GH_PROXY:-}
+    volumes:
+      - ./data/output:/app/output
+    command: >
+      --no-fetch --cn-speed
+      --concurrency 96
+      --speed-concurrency 16
+      --chunk-size 600
+      --speed-max-nodes 400
+      --speed-bytes 4000000
+      --speed-timeout 5
+      -o /app/output/aio-cn.yaml
+
+  # 可选：手动测试档（--profile manual）
+  # 合并全部节点起 mihomo，端口只绑宿主机回环，可用 SSH 隧道或本机客户端连接
+  proxy-node-manual:
+    profiles: ["manual"]
+    image: local/proxy-node:latest
+    container_name: proxy-node-manual
+    mem_limit: 400m
+    memswap_limit: 400m
+    cpus: "2.0"
+    pids_limit: 512
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - ./data/output:/app/output
+    entrypoint: ["/bin/sh", "/app/manual.sh"]
+    ports:
+      - "127.0.0.1:7890:7890"   # HTTP/SOCKS 混合代理
+      - "127.0.0.1:9090:9090"   # Clash RESTful API
+
+  # 可选：每 6 小时自动跑一轮（--profile loop）
+  proxy-node-loop:
+    profiles: ["loop"]
+    image: local/proxy-node:latest
+    container_name: proxy-node-loop
+    mem_limit: 400m
+    memswap_limit: 400m
+    cpus: "2.0"
+    pids_limit: 512
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - ./data/output:/app/output
+    entrypoint: ["/bin/sh", "/app/loop.sh"]

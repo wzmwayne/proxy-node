@@ -239,6 +239,55 @@ python scripts/local_test_cn.py --no-fetch  # 跳过抓取，直接测仓库里�
 - 如需换/加测速文件：`--speed-url "https://你的文件,https://..."`（仍要求直连，不走镜像）；
 - 需要内核时脚本会自动下载（走 ghproxy + SHA256 校验），也可用 `MIHOMO_BIN` 指定已有内核。
 
+## Docker 私人部署（遵循 `~/dockers` 规范）
+
+适合家里/小服务器长期做「国内实测」，资源开销实测 **2 分 10 秒 / 峰值 166MB**（上限 400MB）：
+
+| 项 | 实测（2026-12-05，家庭宽带 4C/8G） |
+|---|---|
+| 单轮耗时 | **130s**（< 15min） |
+| 峰值内存 | **166MB**（容器 `mem_limit: 400m`，未触发 OOM） |
+| 输入节点 | 1509（已粗筛 http(s)） |
+| 国内可达 | 47（约 3%） |
+| 有速度数据 | 23（0 个 >2MB/s，家庭宽带真实结果） |
+
+**目录结构**（一个栈一个目录，数据集中在 `./data`）：
+
+```
+~/dockers/proxy-node/
+├── docker-compose.yml   # name: proxy-node
+├── Dockerfile           # daocloud python 基础镜像 + 清华源 + 内置 mihomo(SHA256)
+├── requirements.txt
+├── scripts/             # 仓库 scripts 快照
+├── bin/mihomo-linux-amd64-v1.19.9.gz
+└── data/output/         # 来源订阅 + aio-cn.yaml（持久化，仅备份此目录）
+```
+
+**部署**（在本仓库根目录执行，自动生成栈目录）：
+
+```bash
+bash deploy/docker/setup.sh            # 生成 ~/dockers/proxy-node（含 mihomo 包与来源种子）
+cd ~/dockers/proxy-node
+docker compose build                   # 长任务建议放 tmux
+```
+
+**三种运行档**：
+
+```bash
+docker compose run --rm proxy-node                      # 单次：国内实测 -> data/output/aio-cn.yaml
+docker compose --profile loop up -d                     # 周期：每 6 小时跑一轮
+docker compose --profile manual up -d proxy-node-manual # 手动：合并/粗筛后起常驻代理
+```
+
+> **端口暴露**：只有 `manual` 档开端口，且只绑宿主机回环（符合规范里"需要时写 127.0.0.1:PORT"）：
+> `127.0.0.1:7890`（HTTP/SOCKS 混合代理）、`127.0.0.1:9090`（Clash API，可切节点/看延迟）。
+> 容器内为了 Docker 端口映射监听 `0.0.0.0`，但宿主机未发布到 LAN，局域网仍不可达。
+
+**资源约束**（compose 内已固定）：`mem_limit: 400m` + `memswap_limit: 400m` + `cpus: 2.0` + `pids_limit: 512`；
+延迟阶段分块（`--chunk-size 600`）避免一次性把上千节点塞进 mihomo；测速并发 16、单文件上限 4MB，避免打满家宽。
+
+**改阈值**：直接改 compose 里的 `command`（`--speed-max-nodes` / `--chunk-size` / `--speed-concurrency`），或用 `docker compose run --rm proxy-node <参数>` 覆盖。
+
 ## 安全提示
 
 - 所有节点均来自**第三方公开来源**,服务器不受本项目控制,请勿用于登录敏感账号或传输隐私数据;

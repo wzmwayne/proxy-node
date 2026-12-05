@@ -355,11 +355,51 @@ def measure_node(port, urls, args, weights=None):
     return (avg if avg is not None else 0.0), rates, detail, lat
 
 
-def load_inputs(inputs):
-    """合并各来源节点(按完整配置去重),并记录每个节点来自哪个来源。"""
+DROP_PROXY_TYPES = {"http", "https"}
+
+
+def probe_delay_chunk(mihomo, chunk, args, t_start):
+    """起一个只含 chunk 节点的内核,并发测 generate_204,返回 (ok, tested)。
+
+    分块的目的:把 mihomo 同时加载的代理数量限制住,降低常驻内存
+    (5000 节点一次性加载可达数百 MB;每批 400~800 通常 <100MB)。
+    """
+    ok = {}
+    with Core(mihomo, chunk, ["MATCH,DIRECT"], keep_dir=args.keep_temp) as core:
+        pmap = {}
+        for _ in range(10):
+            try:
+                pmap = api_get(core.ctrl_port, core.secret, "/proxies")["proxies"]
+            except Exception:
+                pmap = {}
+            if pmap:
+                break
+            time.sleep(0.5)
+        names = [n for n, info in pmap.items()
+                 if n not in SKIP_NAMES and info.get("type") not in GROUP_TYPES]
+        if not names:
+            return ok, 0
+        with ThreadPoolExecutor(max_workers=args.concurrency) as ex:
+            futs = {ex.submit(test_delay, core.ctrl_port, core.secret, n, args.timeout_ms): n
+                    for n in names}
+            for fut in as_completed(futs):
+                name, delay = fut.result()
+                if delay is not None:
+                    ok[name] = delay
+    return ok, len(names)
+
+
+def load_inputs(inputs, drop_types=None):
+    """合并各来源节点(按完整配置去重),并记录每个节点来自哪个来源。
+
+    drop_types: 需要整体剔除的代理类型(默认 http/https —— 免费 http 代理几乎不可用,
+    且数量大,粗筛掉可显著压缩延时/测速耗时)。
+    """
     import yaml
 
+    drop_types = DROP_PROXY_TYPES if drop_types is None else set(drop_types)
     merged, seen_cfg, per_source, dup_names, src_of_name = {}, set(), {}, 0, {}
+    dropped = 0
     for inp in inputs:
         src = os.path.basename(os.path.dirname(os.path.abspath(inp)))
         with open(inp, encoding="utf-8") as f:
@@ -369,6 +409,9 @@ def load_inputs(inputs):
             if not isinstance(p, dict) or not p.get("name") or not p.get("server"):
                 continue
             if str(p["name"]).startswith("说明-"):
+                continue
+            if str(p.get("type", "")).lower() in drop_types:
+                dropped += 1
                 continue
             key = hashlib.sha1(
                 json.dumps({k: v for k, v in p.items() if k != "name"},
@@ -389,7 +432,7 @@ def load_inputs(inputs):
             src_of_name[name] = src
             n += 1
         per_source[inp] = n
-    return list(merged.values()), per_source, dup_names, src_of_name
+    return list(merged.values()), per_source, dup_names, src_of_name, dropped
 
 
 def build_aio(good, speeds, tested, threshold, n_inputs, speed_label, speed_enabled,
@@ -624,6 +667,10 @@ def main():
     ap.add_argument("--timeout-ms", type=int, default=4500, help="单节点延迟测试超时")
     ap.add_argument("--limit", type=int, default=0, help="只测试前 N 个节点(调试用,0=全部)")
     ap.add_argument("--no-delay", action="store_true", help="跳过延迟/可达性测试(所有节点视为可用)")
+    ap.add_argument("--chunk-size", type=int, default=0,
+                    help="延迟阶段每批节点数(0=全部一次加载;小内存机器建议 400~800)")
+    ap.add_argument("--keep-http", action="store_true",
+                    help="保留 http/https 代理节点(默认粗筛剔除,节省时间)")
     ap.add_argument("--no-speed", action="store_true", help="跳过测速阶段")
     ap.add_argument("--merge-only", action="store_true",
                     help="完全不测试,直接把各来源节点合并成 AIO(不等同于 --no-delay --no-speed)")
@@ -661,11 +708,12 @@ def main():
     speed_urls = [u.strip() for u in (args.speed_url or ",".join(default_speed_urls())).split(",") if u.strip()]
 
     # 1) 合并去重
-    proxies, per_source, dup_names, src_of_name = load_inputs(args.inputs)
+    proxies, per_source, dup_names, src_of_name, dropped_http = load_inputs(
+        args.inputs, drop_types=set() if args.keep_http else DROP_PROXY_TYPES)
     if args.limit:
         proxies = proxies[:args.limit]
     print(f"[1/5] 合并 {len(args.inputs)} 个来源,去重后待测节点: {len(proxies)}"
-          f"(重名自动加后缀 {dup_names} 个)")
+          f"(重名加后缀 {dup_names} 个,粗筛剔除 http(s) {dropped_http} 个)")
     for src, n in per_source.items():
         print(f"        {os.path.basename(os.path.dirname(src)):16s} +{n}")
     if not proxies:
@@ -690,36 +738,20 @@ def main():
         total = len(proxies)
         print(f"[2/5] 延迟测试: 已跳过(--no-delay),{total} 个节点全部视为可用")
     else:
-        with Core(mihomo, proxies, ["MATCH,DIRECT"], keep_dir=args.keep_temp) as core:
-            pmap = {}
-            for _ in range(10):
-                try:
-                    pmap = api_get(core.ctrl_port, core.secret, "/proxies")["proxies"]
-                except Exception:
-                    pmap = {}
-                if pmap:
-                    break
-                time.sleep(0.5)
-            names = [n for n, info in pmap.items()
-                     if n not in SKIP_NAMES and info.get("type") not in GROUP_TYPES]
-            if not names:
-                raise SystemExit("[FAIL] 内核未返回任何可测节点")
-            total = len(names)
-            print(f"[2/5] 可达性测试: {total} 个节点 -> generate_204(并发 {args.concurrency})")
-            ok, done, interval = {}, 0, max(1, total // 20)
-            with ThreadPoolExecutor(max_workers=args.concurrency) as ex:
-                futs = {ex.submit(test_delay, core.ctrl_port, core.secret, n, args.timeout_ms): n for n in names}
-                for fut in as_completed(futs):
-                    name, delay = fut.result()
-                    done += 1
-                    if delay is not None:
-                        ok[name] = delay
-                    if done % interval == 0 or done == total:
-                        print(f"        进度 {done}/{total} 可用 {len(ok)} "
-                              f"({time.monotonic()-t_start:.0f}s)", flush=True)
-            print(f"        可达节点: {len(ok)}/{total}")
-            if not ok:
-                raise SystemExit("[FAIL] 全部节点不可达,不生成 AIO")
+        chunk_size = args.chunk_size or len(proxies)
+        chunks = [proxies[i:i + chunk_size] for i in range(0, len(proxies), chunk_size)]
+        ok, total = {}, 0
+        print(f"[2/5] 可达性测试: {len(proxies)} 个节点,分 {len(chunks)} 批"
+              f"(每批 {chunk_size},并发 {args.concurrency}) -> generate_204")
+        for ci, chunk in enumerate(chunks, 1):
+            got, tested = probe_delay_chunk(mihomo, chunk, args, t_start)
+            ok.update(got)
+            total += tested
+            print(f"        批次 {ci}/{len(chunks)}: 实测 {tested} 个,可用 {len(got)}"
+                  f"(累计可用 {len(ok)}/{total}, {time.monotonic()-t_start:.0f}s)", flush=True)
+        print(f"        可达节点: {len(ok)}/{total}")
+        if not ok:
+            raise SystemExit("[FAIL] 全部节点不可达,不生成 AIO")
 
     # 3) 测速
     by_name = {p["name"]: p for p in proxies}
