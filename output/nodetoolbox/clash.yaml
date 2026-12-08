@@ -4,49 +4,6 @@ mode: rule
 log-level: info
 proxies:
 - type: vless
-  server: 78.17.208.185
-  port: 8444
-  udp: true
-  uuid: 400a9bd2-6399-46c6-9f53-8cb8ffb2ba81
-  tls: true
-  servername: 78-17-208-185.sslip.io
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: ptE6ekYzSwe-1I300pZFUKuDyHHuoj6Cn6DgjnHSb0o
-    short-id: "3db7a121449d89da"
-  network: grpc
-  grpc-opts:
-    grpc-service-name: grpc
-  name: "8\u5143\u8001\u724C\u4E13\u7EBF\u673A\u573A\uFF1Acczzuu.top"
-- type: vless
-  server: tajomk.co.uk
-  port: 2083
-  udp: true
-  uuid: b56a7590-d6fc-461f-8bbf-bbaa02e33747
-  tls: true
-  servername: tajomk.co.uk
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU
-    short-id: "8f1672adae6b9a11"
-  flow: xtls-rprx-vision
-  name: "\u571F\u8033\u5176_4124A3"
-- type: vless
-  server: 31.59.169.173
-  port: 443
-  udp: true
-  uuid: 400a9bd2-6399-46c6-9f53-8cb8ffb2ba81
-  tls: true
-  servername: 31-59-169-173.sslip.io
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: QVq6xjHAVdgdRojPFArpW13c1wnAm_GevlFzZPXCuz8
-    short-id: "f3893dce87b95694"
-  network: grpc
-  grpc-opts:
-    grpc-service-name: grpc
-  name: "\u5FB7\u56FD_74CD60"
-- type: vless
   server: 153.56.231.249
   port: 443
   udp: true
@@ -58,147 +15,134 @@ proxies:
     public-key: wwVrEZWBjd1HI6jMSvDa2yjJY73ri56UaPFMRZMw6nc
     short-id: "9f1abc4b96082001"
   flow: xtls-rprx-vision
-  name: "\u6CE2\u5170_7F0BFD"
-- type: vless
-  server: durov.sky-vault.top
-  port: 8443
-  udp: true
-  uuid: c53ea5e9-ed8b-4990-805d-7f1d6451426c
-  tls: true
-  servername: durov.sky-vault.top
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: fSVfR9NB-6J6smrZlavi0GWd8JfDh0aXuEkKbtuFzUI
-    short-id: "3cbc3d737fb9c4af"
-  flow: xtls-rprx-vision
-  name: "\u6CD5\u56FD_0A8C17"
-- type: ss
-  server: 47.254.171.1
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  udp: true
-  name: "\u5FB7\u56FD_6B00B1"
-- type: ss
-  server: 47.254.183.65
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  udp: true
-  name: "\u5FB7\u56FD_66777E"
-- type: ss
-  server: 47.254.148.169
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  udp: true
-  name: "\u5FB7\u56FD_D5E990"
-- type: ss
-  server: 202.50.253.81
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: "\u610F\u5927\u5229_B402E6"
+  name: "8\u5143\u8001\u724C\u4E13\u7EBF\u673A\u573A\uFF1Acczzuu.top"
 - type: ss
   server: 202.50.253.36
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  name: "\u610F\u5927\u5229_568B87"
+  name: "\u610F\u5927\u5229_BE4722"
 - type: ss
-  server: 202.50.253.99
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  server: 47.254.148.169
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   udp: true
-  name: "\u610F\u5927\u5229_DD9069"
+  name: "\u5FB7\u56FD_1B1A9B"
+- type: ss
+  server: 47.254.149.88
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  name: "\u5FB7\u56FD_C407AF"
 - type: vless
   server: 155.212.190.83
   port: 443
   udp: true
-  uuid: IMBAVPN_ebe820b6_1_1
+  uuid: 9d5eed7b-48f6-5c06-a080-f41e378dffa8
   tls: true
   servername: amd.com
-  client-fingerprint: chrome
   reality-opts:
     public-key: bdfd_LB5pYNEg8uYGOikTbAiGnRcvdla0EG5jr99gR0
     short-id: "02"
   flow: xtls-rprx-vision
-  name: "\u8377\u5170_3A1AA0"
+  name: "\u8377\u5170_C23E69"
 - type: ss
   server: 202.50.253.45
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  name: "\u610F\u5927\u5229_E8209A"
-- type: ss
-  server: 202.50.253.27
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: "\u610F\u5927\u5229_5511C6"
-- type: ss
-  server: 202.50.253.90
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: "\u610F\u5927\u5229_394083"
+  name: "\u610F\u5927\u5229_8D92A0"
 - type: vless
-  server: 92.243.66.216
+  server: 185.134.203.106
   port: 443
   udp: true
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  uuid: 11fbe374-35e9-45f7-8402-01a7b6842768
   tls: true
-  servername: 9a7c6ct.msk5.hopnode.icu
+  servername: 1.3.3.7
   client-fingerprint: chrome
   reality-opts:
-    public-key: lVM40OLZvRWajtVCTFyPY7fZpy0xtAO_w39kNS52Wj4
-    short-id: "2c88f347d4db6b6c"
+    public-key: fNfokzklCF4l_c8k8PciOCjm5ecNoF_sNLjEtaO-xzI
+    short-id: "db04ce8bdb8900f1"
   flow: xtls-rprx-vision
-  name: "\u4FC4\u7F57\u65AF_736981"
+  name: "\u8377\u5170_D4EDA8"
 - type: ss
-  server: 202.50.253.72
+  server: 202.50.253.54
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  name: "\u610F\u5927\u5229_3C367C"
-- type: vless
-  server: 196.242.3.9
-  port: 443
+  name: "\u610F\u5927\u5229_C3DF10"
+- type: ss
+  server: 202.50.253.81
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  servername: c12d96t.es7.h1clayd.click
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w
-    short-id: "81aa48dc17a132ee"
-  name: "\u897F\u73ED\u7259_F1FAFA"
+  name: "\u610F\u5927\u5229_AA9255"
+- type: ss
+  server: 202.50.253.99
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: "\u610F\u5927\u5229_14E323"
 - type: ss
   server: 202.50.253.63
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  name: "\u610F\u5927\u5229_174965"
+  name: "\u610F\u5927\u5229_87754A"
+- type: ss
+  server: 202.50.253.72
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: "\u610F\u5927\u5229_0AB087"
+- type: ss
+  server: 202.50.253.90
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: "\u610F\u5927\u5229_468939"
+- type: ss
+  server: 202.50.253.27
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: "\u610F\u5927\u5229_B476AB"
 - type: vless
-  server: 153.52.85.204
+  server: 45.92.143.22
   port: 443
   udp: true
-  uuid: 618f55cd-951d-411e-aa0f-ef8adc64930b
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
   tls: true
-  servername: 142be7t.us17.nodegate.club
-  client-fingerprint: firefox
+  servername: 95e489t.pl17.hopnode.icu
+  client-fingerprint: chrome
   reality-opts:
-    public-key: S3fVBEe3AoLICwoq9-37o951NLleZCIEEXxRPVxHukI
-    short-id: "475cac0fdc737c43"
-  name: "\u7F8E\u56FD_6C803A"
+    public-key: tLuVW5LqFhQhjS23o7qxFzBABF_wqm_IOz_G9oKcoz4
+    short-id: "1463e3da6fb051f8"
+  name: "\u6CE2\u5170_5021B4"
+- type: vless
+  server: ger10.starmy.store
+  port: 443
+  udp: true
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+  tls: true
+  servername: ger10.starmy.store
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: KASPzF7HJ8RvVh__wZLlxOTjBAe0hht2T1Tof-Ib3Bw
+    short-id: "7a0120ca0e48b68d"
+  flow: xtls-rprx-vision
+  name: "\u5FB7\u56FD_D16F13"
 - type: vless
   server: 196.196.148.85
   port: 443
@@ -210,7 +154,14 @@ proxies:
   reality-opts:
     public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
     short-id: "361d0dd59c70516f"
-  name: "\u8377\u5170_24F2C5"
+  name: "\u8377\u5170_6E69EC"
+- type: ss
+  server: 202.50.253.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: "\u610F\u5927\u5229_3179A3"
 - type: vless
   server: 153.56.230.6
   port: 443
@@ -225,19 +176,31 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: "99f2107b03f8"
-  name: "\u7F8E\u56FD_4E6924"
+  name: "\u7F8E\u56FD_13E3D1"
 - type: vless
-  server: 95e489t.pl17.hopnode.icu
+  server: 212.17.225.65
   port: 443
   udp: true
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
   tls: true
-  servername: 95e489t.pl17.hopnode.icu
+  servername: ger10.starmy.store
+  reality-opts:
+    public-key: KASPzF7HJ8RvVh__wZLlxOTjBAe0hht2T1Tof-Ib3Bw
+    short-id: "7a0120ca0e48b68d"
+  flow: xtls-rprx-vision
+  name: "\u5FB7\u56FD_88A330"
+- type: vless
+  server: 13.141.51.162
+  port: 443
+  udp: true
+  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
+  tls: true
+  servername: 55661dt.nl9.hopnode.icu
   client-fingerprint: firefox
   reality-opts:
-    public-key: tLuVW5LqFhQhjS23o7qxFzBABF_wqm_IOz_G9oKcoz4
-    short-id: "1463e3da6fb051f8"
-  name: "\u6CE2\u5170_C4A298"
+    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
+    short-id: "e1fe01eaac657173"
+  name: "\u8377\u5170_5F8EBD"
 - name: "\u8BF4\u660E-\u6765\u6E90: NodeToolBox"
   type: trojan
   server: 127.0.0.1
@@ -246,14 +209,14 @@ proxies:
   udp: true
   skip-cert-verify: true
 - name: "\u8BF4\u660E-\u6E05\u6D17\u7ED3\u679C: \u6E05\u7406 0 \u4E2A\u8282\u70B9\u3001\
-    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 134 \u4E2A\u5B57\u7B26"
+    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 124 \u4E2A\u5B57\u7B26"
   type: trojan
   server: 127.0.0.1
   port: 443
   password: dummy
   udp: true
   skip-cert-verify: true
-- name: "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-08 18:02 (CST)"
+- name: "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-09 07:12 (CST)"
   type: trojan
   server: 127.0.0.1
   port: 443
@@ -280,35 +243,33 @@ proxy-groups:
   proxies:
   - "\u8BF4\u660E-\u6765\u6E90: NodeToolBox"
   - "\u8BF4\u660E-\u6E05\u6D17\u7ED3\u679C: \u6E05\u7406 0 \u4E2A\u8282\u70B9\u3001\
-    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 134 \u4E2A\u5B57\u7B26"
-  - "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-08 18:02 (CST)"
+    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 124 \u4E2A\u5B57\u7B26"
+  - "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-09 07:12 (CST)"
   - "\u8BF4\u660E-\u4F5C\u8005: wzmwayne"
   - "\u8BF4\u660E-\u4ED3\u5E93: https://github.com/wzmwayne/proxy-node"
 - name: "\u8282\u70B9\u9009\u62E9"
   type: select
   proxies:
   - "8\u5143\u8001\u724C\u4E13\u7EBF\u673A\u573A\uFF1Acczzuu.top"
-  - "\u571F\u8033\u5176_4124A3"
-  - "\u5FB7\u56FD_74CD60"
-  - "\u6CE2\u5170_7F0BFD"
-  - "\u6CD5\u56FD_0A8C17"
-  - "\u5FB7\u56FD_6B00B1"
-  - "\u5FB7\u56FD_66777E"
-  - "\u5FB7\u56FD_D5E990"
-  - "\u610F\u5927\u5229_B402E6"
-  - "\u610F\u5927\u5229_568B87"
-  - "\u610F\u5927\u5229_DD9069"
-  - "\u8377\u5170_3A1AA0"
-  - "\u610F\u5927\u5229_E8209A"
-  - "\u610F\u5927\u5229_5511C6"
-  - "\u610F\u5927\u5229_394083"
-  - "\u4FC4\u7F57\u65AF_736981"
-  - "\u610F\u5927\u5229_3C367C"
-  - "\u897F\u73ED\u7259_F1FAFA"
-  - "\u610F\u5927\u5229_174965"
-  - "\u7F8E\u56FD_6C803A"
-  - "\u8377\u5170_24F2C5"
-  - "\u7F8E\u56FD_4E6924"
-  - "\u6CE2\u5170_C4A298"
+  - "\u610F\u5927\u5229_BE4722"
+  - "\u5FB7\u56FD_1B1A9B"
+  - "\u5FB7\u56FD_C407AF"
+  - "\u8377\u5170_C23E69"
+  - "\u610F\u5927\u5229_8D92A0"
+  - "\u8377\u5170_D4EDA8"
+  - "\u610F\u5927\u5229_C3DF10"
+  - "\u610F\u5927\u5229_AA9255"
+  - "\u610F\u5927\u5229_14E323"
+  - "\u610F\u5927\u5229_87754A"
+  - "\u610F\u5927\u5229_0AB087"
+  - "\u610F\u5927\u5229_468939"
+  - "\u610F\u5927\u5229_B476AB"
+  - "\u6CE2\u5170_5021B4"
+  - "\u5FB7\u56FD_D16F13"
+  - "\u8377\u5170_6E69EC"
+  - "\u610F\u5927\u5229_3179A3"
+  - "\u7F8E\u56FD_13E3D1"
+  - "\u5FB7\u56FD_88A330"
+  - "\u8377\u5170_5F8EBD"
 rules:
 - "MATCH,\u8282\u70B9\u9009\u62E9"
