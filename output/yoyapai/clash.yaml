@@ -40,49 +40,18 @@ dns:
 proxies:
 - type: vless
   name: "\u2753\u672A\u77E5\u4E28yoyapai.com"
-  server: 195.133.80.217
-  port: 4443
-  uuid: 48802392-206f-44de-85e8-2f5fc88711f7
-  flow: xtls-rprx-vision
+  server: foriran.captain-na.com
+  port: 49448
+  uuid: 0aee6f21-b9cc-47e4-a447-c83d0976d57c
   udp: true
   tls: true
-  servername: pl1.alif-proxy.ru
-  sni: pl1.alif-proxy.ru
+  servername: www.cloudflare.com
+  sni: www.cloudflare.com
   skip-cert-verify: false
   client-fingerprint: chrome
   reality-opts:
-    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
-    short-id: "112b9fe2d0fd5089"
-- type: vless
-  name: "\u2753\u672A\u77E5\u4E28yoyapai.com (2)"
-  server: 195.133.80.217
-  port: 4443
-  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: pl1.alif-proxy.ru
-  sni: pl1.alif-proxy.ru
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
-    short-id: "112b9fe2d0fd5089"
-- type: vless
-  name: "\u2753\u672A\u77E5\u4E28yoyapai.com (3)"
-  server: pl1.alif-proxy.ru
-  port: 4443
-  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: pl1.alif-proxy.ru
-  sni: pl1.alif-proxy.ru
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
-    short-id: "112b9fe2d0fd5089"
+    public-key: NfFW9fJiDRgE8y9wzlkW1YiSu8zc-cG6h04o6UBdUkY
+    short-id: "896ca4"
 - type: vmess
   name: "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
   server: 202.50.253.69
@@ -94,15 +63,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   sni: xmfhlpy.com
-  skip-cert-verify: false
-- type: ss
-  name: "\u2753\u672A\u77E5\u4E28yoyapai.com (4)"
-  server: 31.77.143.194
-  port: 41697
-  password: wVLeGJNfDXwqQflLCSryq2
-  cipher: chacha20-ietf-poly1305
-  udp: true
-  tls: false
   skip-cert-verify: false
 - type: vmess
   name: "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
@@ -117,8 +77,53 @@ proxies:
   sni: xmfhlpy.com
   skip-cert-verify: false
 - type: vless
-  name: "\u2753\u672A\u77E5\u4E28yoyapai.com (5)"
+  name: "\u2753\u672A\u77E5\u4E28yoyapai.com (2)"
+  server: 178.160.229.116
+  port: 443
+  uuid: d00b928b-d6d2-4233-9476-73376878dfe7
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: page.reservps.online
+  sni: page.reservps.online
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: wxBAhNgGKmjVGUOAZZidsASnO8KswK2M5Zf_-r5GviU
+    short-id: "22e0ad446650ba37"
+- type: vless
+  name: "\u2753\u672A\u77E5\u4E28yoyapai.com (3)"
   server: 6eceedt.tr2.safetunn.shop
+  port: 443
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: 6eceedt.tr2.safetunn.shop
+  sni: 6eceedt.tr2.safetunn.shop
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: "35743ad235e9b7aa"
+- type: vless
+  name: "\u2753\u672A\u77E5\u4E28yoyapai.com (4)"
+  server: 6eceedt.tr2.safetunn.shop
+  port: 443
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: 6eceedt.tr2.safetunn.shop
+  sni: 6eceedt.tr2.safetunn.shop
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: "35743ad235e9b7aa"
+- type: vless
+  name: "\u2753\u672A\u77E5\u4E28yoyapai.com (5)"
+  server: 164.5.225.111
   port: 443
   uuid: 45e66283-51ea-4184-8104-bef27b73b989
   flow: xtls-rprx-vision
@@ -4573,6 +4578,60 @@ proxies:
   reality-opts:
     public-key: grv-cXqC1lkiff7RHIdylDZXBFowubLzG7i9CndZjgg
     short-id: "f31e089fd01a4285"
+- type: vless
+  name: "\u2753\u672A\u77E5\u4E28yoyapai.com (84)"
+  server: pl1.alif-proxy.ru
+  port: 4443
+  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: pl1.alif-proxy.ru
+  sni: pl1.alif-proxy.ru
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
+    short-id: "112b9fe2d0fd5089"
+- type: vless
+  name: "\u2753\u672A\u77E5\u4E28yoyapai.com (85)"
+  server: 195.133.80.217
+  port: 4443
+  uuid: 48802392-206f-44de-85e8-2f5fc88711f7
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: pl1.alif-proxy.ru
+  sni: pl1.alif-proxy.ru
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
+    short-id: "112b9fe2d0fd5089"
+- type: vless
+  name: "\u2753\u672A\u77E5\u4E28yoyapai.com (86)"
+  server: 195.133.80.217
+  port: 4443
+  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: pl1.alif-proxy.ru
+  sni: pl1.alif-proxy.ru
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
+    short-id: "112b9fe2d0fd5089"
+- type: ss
+  name: "\u2753\u672A\u77E5\u4E28yoyapai.com (87)"
+  server: 31.77.143.194
+  port: 41697
+  password: wVLeGJNfDXwqQflLCSryq2
+  cipher: chacha20-ietf-poly1305
+  udp: true
+  tls: false
+  skip-cert-verify: false
 - name: "\u8BF4\u660E-\u6765\u6E90: yoyapai.com"
   type: trojan
   server: 127.0.0.1
@@ -4581,14 +4640,14 @@ proxies:
   udp: true
   skip-cert-verify: true
 - name: "\u8BF4\u660E-\u6E05\u6D17\u7ED3\u679C: \u6E05\u7406 0 \u4E2A\u8282\u70B9\u3001\
-    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 14307 \u4E2A\u5B57\u7B26"
+    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 14435 \u4E2A\u5B57\u7B26"
   type: trojan
   server: 127.0.0.1
   port: 443
   password: dummy
   udp: true
   skip-cert-verify: true
-- name: "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-27 07:29 (CST)"
+- name: "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-27 12:39 (CST)"
   type: trojan
   server: 127.0.0.1
   port: 443
@@ -4615,8 +4674,8 @@ proxy-groups:
   proxies:
   - "\u8BF4\u660E-\u6765\u6E90: yoyapai.com"
   - "\u8BF4\u660E-\u6E05\u6D17\u7ED3\u679C: \u6E05\u7406 0 \u4E2A\u8282\u70B9\u3001\
-    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 14307 \u4E2A\u5B57\u7B26"
-  - "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-27 07:29 (CST)"
+    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 14435 \u4E2A\u5B57\u7B26"
+  - "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-27 12:39 (CST)"
   - "\u8BF4\u660E-\u4F5C\u8005: wzmwayne"
   - "\u8BF4\u660E-\u4ED3\u5E93: https://github.com/wzmwayne/proxy-node"
 - name: "\U0001F680 \u8282\u70B9\u9009\u62E9"
@@ -4625,11 +4684,11 @@ proxy-groups:
   - "\u267B\uFE0F \u81EA\u52A8\u9009\u62E9"
   - DIRECT
   - "\u2753\u672A\u77E5\u4E28yoyapai.com"
+  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
+  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (3)"
-  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (4)"
-  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (5)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (6)"
   - "\U0001F1ED\U0001F1FAHU\u5308\u7259\u5229\u4E28yoyapai.com"
@@ -4971,15 +5030,19 @@ proxy-groups:
   - "\U0001F1E9\U0001F1EADE\u5FB7\u56FD\u4E28yoyapai.com (16)"
   - "\U0001F1EE\U0001F1EAIE\u7231\u5C14\u5170\u4E28yoyapai.com (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (83)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (84)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (85)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (86)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (87)"
 - name: "\u267B\uFE0F \u81EA\u52A8\u9009\u62E9"
   type: url-test
   proxies:
   - "\u2753\u672A\u77E5\u4E28yoyapai.com"
+  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
+  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (3)"
-  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (4)"
-  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (5)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (6)"
   - "\U0001F1ED\U0001F1FAHU\u5308\u7259\u5229\u4E28yoyapai.com"
@@ -5321,6 +5384,10 @@ proxy-groups:
   - "\U0001F1E9\U0001F1EADE\u5FB7\u56FD\u4E28yoyapai.com (16)"
   - "\U0001F1EE\U0001F1EAIE\u7231\u5C14\u5170\u4E28yoyapai.com (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (83)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (84)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (85)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (86)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (87)"
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -5331,11 +5398,11 @@ proxy-groups:
   - "\u267B\uFE0F \u81EA\u52A8\u9009\u62E9"
   - "\U0001F3AF \u5168\u7403\u76F4\u8FDE"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com"
+  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
+  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (3)"
-  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (4)"
-  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (5)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (6)"
   - "\U0001F1ED\U0001F1FAHU\u5308\u7259\u5229\u4E28yoyapai.com"
@@ -5677,17 +5744,21 @@ proxy-groups:
   - "\U0001F1E9\U0001F1EADE\u5FB7\u56FD\u4E28yoyapai.com (16)"
   - "\U0001F1EE\U0001F1EAIE\u7231\u5C14\u5170\u4E28yoyapai.com (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (83)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (84)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (85)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (86)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (87)"
 - name: "\U0001F4F2 \u7535\u62A5\u4FE1\u606F"
   type: select
   proxies:
   - "\U0001F680 \u8282\u70B9\u9009\u62E9"
   - "\U0001F3AF \u5168\u7403\u76F4\u8FDE"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com"
+  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
+  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (3)"
-  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (4)"
-  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (5)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (6)"
   - "\U0001F1ED\U0001F1FAHU\u5308\u7259\u5229\u4E28yoyapai.com"
@@ -6029,17 +6100,21 @@ proxy-groups:
   - "\U0001F1E9\U0001F1EADE\u5FB7\u56FD\u4E28yoyapai.com (16)"
   - "\U0001F1EE\U0001F1EAIE\u7231\u5C14\u5170\u4E28yoyapai.com (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (83)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (84)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (85)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (86)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (87)"
 - name: "\u24C2\uFE0F \u5FAE\u8F6F\u670D\u52A1"
   type: select
   proxies:
   - "\U0001F3AF \u5168\u7403\u76F4\u8FDE"
   - "\U0001F680 \u8282\u70B9\u9009\u62E9"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com"
+  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
+  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (3)"
-  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (4)"
-  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (5)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (6)"
   - "\U0001F1ED\U0001F1FAHU\u5308\u7259\u5229\u4E28yoyapai.com"
@@ -6381,17 +6456,21 @@ proxy-groups:
   - "\U0001F1E9\U0001F1EADE\u5FB7\u56FD\u4E28yoyapai.com (16)"
   - "\U0001F1EE\U0001F1EAIE\u7231\u5C14\u5170\u4E28yoyapai.com (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (83)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (84)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (85)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (86)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (87)"
 - name: "\U0001F34E \u82F9\u679C\u670D\u52A1"
   type: select
   proxies:
   - "\U0001F680 \u8282\u70B9\u9009\u62E9"
   - "\U0001F3AF \u5168\u7403\u76F4\u8FDE"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com"
+  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
+  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (3)"
-  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (4)"
-  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (5)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (6)"
   - "\U0001F1ED\U0001F1FAHU\u5308\u7259\u5229\u4E28yoyapai.com"
@@ -6733,6 +6812,10 @@ proxy-groups:
   - "\U0001F1E9\U0001F1EADE\u5FB7\u56FD\u4E28yoyapai.com (16)"
   - "\U0001F1EE\U0001F1EAIE\u7231\u5C14\u5170\u4E28yoyapai.com (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (83)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (84)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (85)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (86)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (87)"
 - name: "\U0001F3AF \u5168\u7403\u76F4\u8FDE"
   type: select
   proxies:
@@ -6756,11 +6839,11 @@ proxy-groups:
   - "\U0001F3AF \u5168\u7403\u76F4\u8FDE"
   - "\u267B\uFE0F \u81EA\u52A8\u9009\u62E9"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com"
+  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
+  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (3)"
-  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (4)"
-  - "\U0001F1EE\U0001F1F9IT\u610F\u5927\u5229 (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (5)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (6)"
   - "\U0001F1ED\U0001F1FAHU\u5308\u7259\u5229\u4E28yoyapai.com"
@@ -7102,6 +7185,10 @@ proxy-groups:
   - "\U0001F1E9\U0001F1EADE\u5FB7\u56FD\u4E28yoyapai.com (16)"
   - "\U0001F1EE\U0001F1EAIE\u7231\u5C14\u5170\u4E28yoyapai.com (2)"
   - "\u2753\u672A\u77E5\u4E28yoyapai.com (83)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (84)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (85)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (86)"
+  - "\u2753\u672A\u77E5\u4E28yoyapai.com (87)"
 rule-providers:
   LocalAreaNetwork:
     type: http
