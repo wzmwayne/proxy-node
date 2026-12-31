@@ -2,19 +2,37 @@ mixed-port: 7890
 allow-lan: false
 mode: rule
 proxies:
-- type: vmess
-  server: x.wee.zategoo.top
-  port: 58739
-  uuid: fc39f456-f375-4b6d-bcfc-9b478b500615
-  alterId: 0
-  cipher: auto
+- type: ss
+  server: 47.87.181.176
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
   udp: true
-  tls: true
-  servername: x.wee.zategoo.top
-  network: ws
-  ws-opts:
-    path: /resource
   name: "8\u5143\u8001\u724C\u4E13\u7EBF\u673A\u573A\uFF1Acczzuu.top"
+- type: hysteria
+  server: 137.175.82.41
+  port: 25672
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_01"
+- type: hysteria
+  server: 137.175.82.42
+  port: 25671
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_02"
 - type: ss
   server: a-3f5364904830.cuivert.ir
   port: 443
@@ -22,13 +40,271 @@ proxies:
   password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
   udp: true
   name: "\u5FB7\u56FD_\u9ED1\u68EE\u5DDE_01"
+- type: hysteria
+  server: 137.175.82.42
+  port: 25671
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_03"
+- type: hysteria
+  server: 38.174.184.195
+  port: 25674
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_04"
+- type: hysteria
+  server: 38.174.184.195
+  port: 25674
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_05"
 - type: ss
-  server: 47.245.174.186
+  server: 47.87.184.48
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
   udp: true
   name: "\u5FB7\u56FD_\u9ED1\u68EE\u5DDE_02"
+- type: hysteria
+  server: 137.175.82.41
+  port: 25673
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_06"
+- type: hysteria
+  server: 137.175.82.41
+  port: 25674
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_07"
+- type: hysteria
+  server: 137.175.82.44
+  port: 25673
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_08"
+- type: hysteria
+  server: 137.175.82.41
+  port: 20022
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_09"
+- type: hysteria
+  server: 38.174.184.194
+  port: 20022
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_10"
+- type: hysteria
+  server: 137.175.82.43
+  port: 25672
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_11"
+- type: hysteria
+  server: 137.175.82.41
+  port: 25671
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_12"
+- type: hysteria
+  server: 137.175.82.41
+  port: 45678
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_13"
+- type: hysteria
+  server: 137.175.82.42
+  port: 20022
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_14"
+- type: vless
+  server: 177.202.71.170
+  port: 443
+  udp: true
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA
+    short-id: "58b281371fb21d07"
+  client-fingerprint: firefox
+  servername: plcdn-a1.msemse.ru
+  name: "\u6CE2\u5170_Mazovia_01"
+- type: hysteria
+  server: 137.175.82.43
+  port: 20022
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_15"
+- type: vless
+  server: 82.41.162.192
+  port: 443
+  udp: true
+  uuid: 2fdf0aa3-2133-471b-a20e-c1abcf3fee74
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 9sETnOcz2p5pbH57mEmUWYbW6iKx9efc9ScWZjhBLgM
+    short-id: "72970fffa25bc747"
+  client-fingerprint: firefox
+  servername: ad3b88t.se5.h1clayd.shop
+  name: "\u745E\u5178_\u4E4C\u666E\u8428\u62C9\u7701_01"
+- type: vless
+  server: 95.181.173.109
+  port: 443
+  udp: true
+  uuid: 9a0080f8-1ee8-4dac-2cbd-7e9e0441a5bd
+  packet-encoding: none
+  tls: true
+  reality-opts:
+    public-key: OoZvP3VRjc4o8yxMoFszHNQ9nc5g6cjPmUSDAPcIZn4
+    short-id: "32393ff7e17c071e"
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  network: xhttp
+  xhttp-opts:
+    path: /manifest/app
+    host: cloudflare.com
+  name: "\u7F8E\u56FD_\u5317\u5361\u7F57\u6765\u7EB3\u5DDE_01"
+- type: vless
+  server: 132.243.65.220
+  port: 8443
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  packet-encoding: none
+  tls: true
+  servername: ee3.relayhub.icu
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  - http/1.1
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    mode: packet-up
+  name: "\u7231\u6C99\u5C3C\u4E9A_\u54C8\u5C14\u5C24\u53BF_01"
+- type: vmess
+  server: 202.50.253.87
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  name: "\u610F\u5927\u5229_Lombardy_01"
+- type: vmess
+  server: 202.50.253.60
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  name: "\u610F\u5927\u5229_Lombardy_02"
+- type: vless
+  server: 201.24.113.15
+  port: 7443
+  udp: true
+  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+  tls: true
+  servername: rockdash113.argonaft2.online
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /api
+    headers:
+      Host: rockdash113.argonaft2.online
+  name: "\u4FC4\u7F57\u65AF\u8054\u90A6_Moscow_01"
+- type: vmess
+  server: 202.50.253.87
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  name: "\u610F\u5927\u5229_Lombardy_03"
 - type: vless
   server: 50.7.41.78
   port: 443
@@ -47,17 +323,18 @@ proxies:
     host: cloudflarestatus.com
   name: "\u8377\u5170_\u5317\u8377\u5170\u7701_01"
 - type: vless
-  server: 196.240.4.36
+  server: starling.antiviruses.cc
   port: 443
   udp: true
-  uuid: 267ace9f-1195-4d04-b8b1-3e6912d273ad
+  uuid: 9079c417-1540-4e4f-b405-e63aa4df7842
+  flow: xtls-rprx-vision
   tls: true
-  servername: 267ace9f.ferrin.uk
+  reality-opts:
+    public-key: JAnDjHKuc2biWdqqXD9nPtARVsR2oJ8DgqpTljhcfUM
+    short-id: "5483a67ef2a63f1a"
   client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /
-  name: "\u4FC4\u7F57\u65AF_Moscow_01"
+  servername: starling.antiviruses.cc
+  name: "\u4FC4\u7F57\u65AF\u8054\u90A6_Moscow_02"
 - type: vless
   server: 196.240.4.36
   port: 443
@@ -73,41 +350,7 @@ proxies:
   xhttp-opts:
     path: /
     mode: auto
-  name: "\u4FC4\u7F57\u65AF_Moscow_02"
-- type: hysteria
-  server: 137.175.82.42
-  port: 25671
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_01"
-- type: hysteria
-  server: 38.174.184.195
-  port: 25674
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_02"
-- type: hysteria
-  server: 137.175.82.41
-  port: 25672
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_03"
+  name: "\u4FC4\u7F57\u65AF_Moscow_01"
 - type: vmess
   server: 202.50.253.60
   port: 11371
@@ -117,124 +360,8 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-  name: "\u610F\u5927\u5229_Lombardy_01"
-- type: vless
-  server: 132.243.65.220
-  port: 8443
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  packet-encoding: none
-  tls: true
-  servername: ee3.relayhub.icu
-  client-fingerprint: chrome
-  alpn:
-  - h2
-  - http/1.1
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    mode: packet-up
-  name: "\u7231\u6C99\u5C3C\u4E9A_\u54C8\u5C14\u5C24\u53BF_01"
-- type: hysteria
-  server: 204.202.24.22
-  port: 35678
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  sni: www.bing.com
   skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_04"
-- type: vmess
-  server: 202.50.253.87
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  name: "\u610F\u5927\u5229_Lombardy_02"
-- type: vmess
-  server: 202.50.253.87
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  name: "\u610F\u5927\u5229_Lombardy_03"
-- type: hysteria
-  server: 137.175.82.41
-  port: 20022
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_05"
-- type: hysteria
-  server: 204.202.24.21
-  port: 35678
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  sni: www.bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_06"
-- type: ss
-  server: 47.87.184.200
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
-  udp: true
-  name: "\u5FB7\u56FD_\u9ED1\u68EE\u5DDE_03"
-- type: hysteria
-  server: 38.174.184.195
-  port: 25674
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_07"
-- type: hysteria
-  server: 137.175.82.41
-  port: 25674
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_08"
-- type: hysteria
-  server: 137.175.82.41
-  port: 25673
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_09"
+  name: "\u610F\u5927\u5229_Lombardy_04"
 - type: vless
   server: r8.pythonmakemigreat.wiki
   port: 8443
@@ -252,44 +379,31 @@ proxies:
     path: /
     host: r8.pythonmakemigreat.wiki
     mode: packet-up
-  name: "\u4FC4\u7F57\u65AF_Moscow_03"
+  name: "\u4FC4\u7F57\u65AF_Moscow_02"
 - type: hysteria
-  server: 137.175.82.43
-  port: 20022
+  server: 204.202.24.22
+  port: 35678
   protocol: udp
   up: 20 Mbps
   down: 20 Mbps
   auth-str: dongtaiwang.com
+  sni: www.bing.com
   skip-cert-verify: true
   alpn:
   - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_10"
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_16"
 - type: hysteria
-  server: 137.175.82.41
-  port: 25671
+  server: 204.202.24.21
+  port: 35678
   protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
+  up: 20 Mbps
+  down: 20 Mbps
   auth-str: dongtaiwang.com
-  sni: bing.com
+  sni: www.bing.com
   skip-cert-verify: true
   alpn:
   - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_11"
-- type: vless
-  server: 201.24.113.15
-  port: 7443
-  udp: true
-  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
-  tls: true
-  servername: rockdash113.argonaft2.online
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /api
-    headers:
-      Host: rockdash113.argonaft2.online
-  name: "\u4FC4\u7F57\u65AF\u8054\u90A6_Moscow_01"
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_17"
 - type: hysteria
   server: 204.202.24.20
   port: 35678
@@ -301,172 +415,7 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_12"
-- type: vless
-  server: 79.182.39.16
-  port: 443
-  udp: true
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  packet-encoding: xudp
-  tls: true
-  reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: "50a749f0eccb628c"
-  client-fingerprint: firefox
-  servername: 15b171g.nl7.h1clayd.click
-  network: grpc
-  grpc-opts:
-    grpc-service-name: "5b79e8a94241"
-  name: "\u8377\u5170_\u6797\u5821\u7701_01"
-- type: hysteria
-  server: 137.175.82.42
-  port: 20022
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_13"
-- type: vless
-  server: s.vnexjet.ir
-  port: 9443
-  udp: true
-  uuid: VnexVpn
-  tls: true
-  servername: s.vnexjet.ir
-  client-fingerprint: chrome
-  name: "\u82AC\u5170_\u65B0\u5730\u533A_01"
-- type: vmess
-  server: 202.50.253.60
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  name: "\u610F\u5927\u5229_Lombardy_04"
-- type: vless
-  server: 173.232.182.79
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-  client-fingerprint: chrome
-  servername: cloudflare.com
-  name: "\u7F8E\u56FD_\u5F97\u514B\u8428\u65AF\u5DDE_01"
-- type: ss
-  server: 172.99.190.111
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: "\u82F1\u56FD_\u82F1\u683C\u5170_01"
-- type: hysteria
-  server: 137.175.82.42
-  port: 25671
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_14"
-- type: hysteria
-  server: 137.175.82.41
-  port: 45678
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_15"
-- type: hysteria2
-  server: 66.70.179.198
-  port: 8444
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  udp: true
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-  name: "\u52A0\u62FF\u5927_Quebec_01"
-- type: hysteria
-  server: 137.175.82.43
-  port: 25672
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_16"
-- type: hysteria2
-  server: 66.70.179.198
-  port: 8445
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  udp: true
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-  name: "\u52A0\u62FF\u5927_Quebec_02"
-- type: hysteria
-  server: 38.6.222.132
-  port: 11008
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_17"
-- type: hysteria
-  server: 62.210.70.191
-  port: 33221
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u6CD5\u56FD_\u6CD5\u5170\u897F\u5C9B_01"
-- type: ss
-  server: 47.87.179.3
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
-  udp: true
-  name: "\u5FB7\u56FD_\u9ED1\u68EE\u5DDE_04"
-- type: vmess
-  server: 185.164.175.33
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  name: "\u610F\u5927\u5229_Lombardy_05"
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_18"
 - type: hysteria
   server: 38.6.222.131
   port: 11008
@@ -478,14 +427,30 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_18"
-- type: ss
-  server: 47.87.184.48
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
-  udp: true
-  name: "\u5FB7\u56FD_\u9ED1\u68EE\u5DDE_05"
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_19"
+- type: hysteria
+  server: 38.6.222.132
+  port: 11008
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u7F8E\u56FD_\u52A0\u5DDE_20"
+- type: hysteria
+  server: 62.210.70.191
+  port: 33221
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: "\u6CD5\u56FD_\u6CD5\u5170\u897F\u5C9B_01"
 - type: hysteria
   server: 62.210.70.191
   port: 33221
@@ -498,72 +463,6 @@ proxies:
   alpn:
   - h3
   name: "\u6CD5\u56FD_\u6CD5\u5170\u897F\u5C9B_02"
-- type: vmess
-  server: 172.67.190.164
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: guanwang.awsno.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-  name: "\u7F8E\u56FD_\u65B0\u6CFD\u897F\u5DDE_01"
-- type: hysteria
-  server: 137.175.82.44
-  port: 25673
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_19"
-- type: hysteria
-  server: 38.174.184.194
-  port: 20022
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: "\u7F8E\u56FD_\u52A0\u5DDE_20"
-- type: vless
-  server: 95.181.173.109
-  port: 443
-  udp: true
-  uuid: 9a0080f8-1ee8-4dac-2cbd-7e9e0441a5bd
-  packet-encoding: none
-  tls: true
-  reality-opts:
-    public-key: OoZvP3VRjc4o8yxMoFszHNQ9nc5g6cjPmUSDAPcIZn4
-    short-id: "32393ff7e17c071e"
-  client-fingerprint: chrome
-  servername: cloudflare.com
-  network: xhttp
-  xhttp-opts:
-    path: /manifest/app
-    host: cloudflare.com
-  name: "\u7F8E\u56FD_\u5317\u5361\u7F57\u6765\u7EB3\u5DDE_01"
-- type: trojan
-  server: 152.175.12.244
-  port: 55619
-  udp: true
-  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
-  tls: true
-  servername: www.biliimg.com
-  skip-cert-verify: true
-  name: "\u9999\u6E2F_Kowloon_01"
 - type: vmess
   server: 188.114.99.137
   port: 443
@@ -580,67 +479,51 @@ proxies:
     headers:
       Host: guanwang.awsno.com
   name: "\u7F8E\u56FD_\u54E5\u4F26\u6BD4\u4E9A\u7279\u533A_01"
-- type: vmess
-  server: 188.40.20.154
+- type: vless
+  server: 8.210.92.38
   port: 443
-  uuid: e265efc4-9000-4167-9641-151bf3876f2d
+  udp: true
+  uuid: 4fc9dc3d-0d57-49e7-9bc0-e323165241bf
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: vhu6gifBQ8-hRzW1gqKFkEXDlQbf6Ex8kKj1FcxhmzA
+    short-id: "d78318845237d9a9"
+  client-fingerprint: chrome
+  servername: www.ebay.com
+  name: "\u9999\u6E2F_\u4E2D\u897F\u5340_01"
+- type: vmess
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
   alterId: 0
   cipher: auto
   udp: true
-  name: "\u5FB7\u56FD_\u8428\u514B\u68EE\u81EA\u7531\u5DDE_01"
-- type: vless
-  server: 13.141.36.33
-  port: 443
-  udp: true
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  packet-encoding: xudp
   tls: true
-  reality-opts:
-    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
-    short-id: "f72d4a2c7cbbacb1"
+  servername: guanwang.awsno.com
   client-fingerprint: chrome
-  servername: 80cb66x.nl13.h1clayd.click
-  network: xhttp
-  xhttp-opts:
-    path: /d610f026b146
-    host: 80cb66x.nl13.h1clayd.click
-    mode: auto
-  name: "\u8377\u5170_\u6797\u5821\u7701_02"
-- type: vless
-  server: cdn.playremote.stream
-  port: 443
-  udp: true
-  uuid: 00000000-0000-0001-0000-000000000000
-  packet-encoding: xudp
-  tls: true
-  servername: cdn.playremote.stream
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
   network: ws
   ws-opts:
-    path: /session-ws
+    path: /hls/cctv5phd.m3u8
     headers:
-      Host: cdn.playremote.stream
-  name: "\u4FC4\u7F57\u65AF_\u7F57\u65AF\u6258\u592B\u5DDE_01"
+      Host: guanwang.awsno.com
+  name: "\u7F8E\u56FD_\u65B0\u6CFD\u897F\u5DDE_01"
 - type: vless
-  server: 164.37.224.249
+  server: 13.141.36.136
   port: 443
   udp: true
   uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  packet-encoding: none
   tls: true
   reality-opts:
-    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
-    short-id: "f72d4a2c7cbbacb1"
-  client-fingerprint: qq
-  servername: 80cb66x.nl13.h1clayd.click
+    public-key: dtO7khFLUkpFDQOtNzo4Th4hJKLoPSY2VtD_9k4Hgiw
+    short-id: "7b2b1a14a6e0630d"
+  client-fingerprint: ios
+  servername: fc82dfx.nl8.h1clayd.click
   network: xhttp
   xhttp-opts:
-    path: /d610f026b146
-    host: 80cb66x.nl13.h1clayd.click
+    path: /0616f2d729aa
     mode: auto
-  name: "\u8377\u5170_\u6797\u5821\u7701_03"
+  name: "\u8377\u5170_\u6797\u5821\u7701_01"
 - name: "\u8BF4\u660E-\u6765\u6E90: NodeToolBox"
   type: trojan
   server: 127.0.0.1
@@ -649,14 +532,14 @@ proxies:
   udp: true
   skip-cert-verify: true
 - name: "\u8BF4\u660E-\u6E05\u6D17\u7ED3\u679C: \u6E05\u7406 0 \u4E2A\u8282\u70B9\u3001\
-    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 492 \u4E2A\u5B57\u7B26"
+    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 386 \u4E2A\u5B57\u7B26"
   type: trojan
   server: 127.0.0.1
   port: 443
   password: dummy
   udp: true
   skip-cert-verify: true
-- name: "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-31 05:50 (CST)"
+- name: "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-31 13:18 (CST)"
   type: trojan
   server: 127.0.0.1
   port: 443
@@ -683,66 +566,55 @@ proxy-groups:
   proxies:
   - "\u8BF4\u660E-\u6765\u6E90: NodeToolBox"
   - "\u8BF4\u660E-\u6E05\u6D17\u7ED3\u679C: \u6E05\u7406 0 \u4E2A\u8282\u70B9\u3001\
-    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 492 \u4E2A\u5B57\u7B26"
-  - "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-31 05:50 (CST)"
+    \u4FEE\u590D 0 \u5904\u5F15\u7528\u3001\u8F6C\u8BD1 386 \u4E2A\u5B57\u7B26"
+  - "\u8BF4\u660E-\u66F4\u65B0\u65F6\u95F4: 2026-12-31 13:18 (CST)"
   - "\u8BF4\u660E-\u4F5C\u8005: wzmwayne"
   - "\u8BF4\u660E-\u4ED3\u5E93: https://github.com/wzmwayne/proxy-node"
 - name: PROXY
   type: select
   proxies:
   - "8\u5143\u8001\u724C\u4E13\u7EBF\u673A\u573A\uFF1Acczzuu.top"
-  - "\u5FB7\u56FD_\u9ED1\u68EE\u5DDE_01"
-  - "\u5FB7\u56FD_\u9ED1\u68EE\u5DDE_02"
-  - "\u8377\u5170_\u5317\u8377\u5170\u7701_01"
-  - "\u4FC4\u7F57\u65AF_Moscow_01"
-  - "\u4FC4\u7F57\u65AF_Moscow_02"
   - "\u7F8E\u56FD_\u52A0\u5DDE_01"
   - "\u7F8E\u56FD_\u52A0\u5DDE_02"
+  - "\u5FB7\u56FD_\u9ED1\u68EE\u5DDE_01"
   - "\u7F8E\u56FD_\u52A0\u5DDE_03"
-  - "\u610F\u5927\u5229_Lombardy_01"
-  - "\u7231\u6C99\u5C3C\u4E9A_\u54C8\u5C14\u5C24\u53BF_01"
   - "\u7F8E\u56FD_\u52A0\u5DDE_04"
-  - "\u610F\u5927\u5229_Lombardy_02"
-  - "\u610F\u5927\u5229_Lombardy_03"
   - "\u7F8E\u56FD_\u52A0\u5DDE_05"
+  - "\u5FB7\u56FD_\u9ED1\u68EE\u5DDE_02"
   - "\u7F8E\u56FD_\u52A0\u5DDE_06"
-  - "\u5FB7\u56FD_\u9ED1\u68EE\u5DDE_03"
   - "\u7F8E\u56FD_\u52A0\u5DDE_07"
   - "\u7F8E\u56FD_\u52A0\u5DDE_08"
   - "\u7F8E\u56FD_\u52A0\u5DDE_09"
-  - "\u4FC4\u7F57\u65AF_Moscow_03"
   - "\u7F8E\u56FD_\u52A0\u5DDE_10"
   - "\u7F8E\u56FD_\u52A0\u5DDE_11"
-  - "\u4FC4\u7F57\u65AF\u8054\u90A6_Moscow_01"
   - "\u7F8E\u56FD_\u52A0\u5DDE_12"
-  - "\u8377\u5170_\u6797\u5821\u7701_01"
   - "\u7F8E\u56FD_\u52A0\u5DDE_13"
-  - "\u82AC\u5170_\u65B0\u5730\u533A_01"
-  - "\u610F\u5927\u5229_Lombardy_04"
-  - "\u7F8E\u56FD_\u5F97\u514B\u8428\u65AF\u5DDE_01"
-  - "\u82F1\u56FD_\u82F1\u683C\u5170_01"
   - "\u7F8E\u56FD_\u52A0\u5DDE_14"
+  - "\u6CE2\u5170_Mazovia_01"
   - "\u7F8E\u56FD_\u52A0\u5DDE_15"
-  - "\u52A0\u62FF\u5927_Quebec_01"
+  - "\u745E\u5178_\u4E4C\u666E\u8428\u62C9\u7701_01"
+  - "\u7F8E\u56FD_\u5317\u5361\u7F57\u6765\u7EB3\u5DDE_01"
+  - "\u7231\u6C99\u5C3C\u4E9A_\u54C8\u5C14\u5C24\u53BF_01"
+  - "\u610F\u5927\u5229_Lombardy_01"
+  - "\u610F\u5927\u5229_Lombardy_02"
+  - "\u4FC4\u7F57\u65AF\u8054\u90A6_Moscow_01"
+  - "\u610F\u5927\u5229_Lombardy_03"
+  - "\u8377\u5170_\u5317\u8377\u5170\u7701_01"
+  - "\u4FC4\u7F57\u65AF\u8054\u90A6_Moscow_02"
+  - "\u4FC4\u7F57\u65AF_Moscow_01"
+  - "\u610F\u5927\u5229_Lombardy_04"
+  - "\u4FC4\u7F57\u65AF_Moscow_02"
   - "\u7F8E\u56FD_\u52A0\u5DDE_16"
-  - "\u52A0\u62FF\u5927_Quebec_02"
   - "\u7F8E\u56FD_\u52A0\u5DDE_17"
-  - "\u6CD5\u56FD_\u6CD5\u5170\u897F\u5C9B_01"
-  - "\u5FB7\u56FD_\u9ED1\u68EE\u5DDE_04"
-  - "\u610F\u5927\u5229_Lombardy_05"
   - "\u7F8E\u56FD_\u52A0\u5DDE_18"
-  - "\u5FB7\u56FD_\u9ED1\u68EE\u5DDE_05"
-  - "\u6CD5\u56FD_\u6CD5\u5170\u897F\u5C9B_02"
-  - "\u7F8E\u56FD_\u65B0\u6CFD\u897F\u5DDE_01"
   - "\u7F8E\u56FD_\u52A0\u5DDE_19"
   - "\u7F8E\u56FD_\u52A0\u5DDE_20"
-  - "\u7F8E\u56FD_\u5317\u5361\u7F57\u6765\u7EB3\u5DDE_01"
-  - "\u9999\u6E2F_Kowloon_01"
+  - "\u6CD5\u56FD_\u6CD5\u5170\u897F\u5C9B_01"
+  - "\u6CD5\u56FD_\u6CD5\u5170\u897F\u5C9B_02"
   - "\u7F8E\u56FD_\u54E5\u4F26\u6BD4\u4E9A\u7279\u533A_01"
-  - "\u5FB7\u56FD_\u8428\u514B\u68EE\u81EA\u7531\u5DDE_01"
-  - "\u8377\u5170_\u6797\u5821\u7701_02"
-  - "\u4FC4\u7F57\u65AF_\u7F57\u65AF\u6258\u592B\u5DDE_01"
-  - "\u8377\u5170_\u6797\u5821\u7701_03"
+  - "\u9999\u6E2F_\u4E2D\u897F\u5340_01"
+  - "\u7F8E\u56FD_\u65B0\u6CFD\u897F\u5DDE_01"
+  - "\u8377\u5170_\u6797\u5821\u7701_01"
   - DIRECT
 rules:
 - MATCH,PROXY
